@@ -22,10 +22,7 @@ PLATFORM = 'https://g2p.wverve.in'
 KNOWLEDGE = PLATFORM + '/registration/knowledge'
 KNOWLEDGE_FEED = 'http://127.0.0.1:18081/registration/api/knowledge?include_roles=1'
 TOPIC_SECTIONS = ('purpose', 'steps', 'requirements', 'next_step', 'issues')
-AUDIENCES = {
-    'all': 'All roles', 'citizen': 'Citizen', 'officer': 'Registration Officer',
-    'verifier': 'Verification Officer', 'supervisor': 'Programme Supervisor',
-}
+from km_metadata import ROLE_LABELS as AUDIENCES
 PLATFORM_ARTICLES = {
     'platform-find-your-service': 'services',
     'nigeria-guide-platform-1': 'lifecycle',
@@ -363,12 +360,17 @@ class Documentation:
         release_details = []
         if (version := topic.get('version')) is not None:
             release_details.append('Guide version ' + html.escape(str(version)))
-        if topic.get('provisional') or topic.get('context_key'):
+        release_details.append('Public task guidance')
+        if topic.get('release_status') == 'provisional':
             release_details.append('Provisional sandbox guidance · Business validation pending')
+        else:
+            release_details.append('Published guidance')
         if release_details:
             body += '<p class="notice">' + ' · '.join(release_details) + '</p>'
         if topic['audience'] != 'all':
-            body += f'<p>Guidance for {AUDIENCES[topic["audience"]]}s.</p>'
+            body += f'<p>Guidance role · {AUDIENCES[topic["audience"]]}.</p>'
+        if topic.get('task_role_labels'):
+            body += '<p>Mapped task roles · ' + html.escape(', '.join(topic['task_role_labels'])) + '</p>'
         body += self.visuals.screenshots(pictures.get('@purpose', ()))
         body += ''.join(self.page_section(k, v) for k, v in sections.items())
         if topic['level'] != 'upstream':

@@ -96,6 +96,7 @@ def install(r):
   valid={a['id']:a for a in sources};references=[valid[i] for i in dict.fromkeys(i for i in ids if isinstance(i,int) and i in valid)]
   # If the model gave no valid citation, label retrieval results as related guidance rather than claimed evidence.
   return {'answer':answer.strip(),'sources':[{'id':a['id'],'title':a['title'],'stage':a['stage'],'module':a['module'],'version':a['version'],'url':r.PREFIX+'/knowledge/'+str(a['id'])}for a in references or sources],'source_label':'Published sources' if references else 'Related published guidance','model':MODEL,'local_only':True}
+ @bp.post(r.PREFIX+'/api/ai/draft-packet')
  @bp.post(r.PREFIX+'/api/ai/draft')
  def draft():
   r.require_user()
@@ -111,7 +112,13 @@ def install(r):
    'workflow':'Describe entry and exit, each responsible role, decisions, handoffs, return loops, exceptions and related task guides.'}
   system+=' '+instructions_by_level.get(level,'')+' Mark any unsupported policy claim NEEDS SOURCE. A reference identifier or sandbox article alone cannot validate a rule.'
   schema={'type':'object','properties':{k:{'type':'string'} for k in FIELDS},'required':FIELDS,'additionalProperties':False}
-  result=run([{'role':'system','content':system},{'role':'user','content':json.dumps({'module':module,'stage':stage,'audience':audience,'instructions':instructions,'help_level':level,'authority_reference':request.form.get('authority_reference','')[:500],'published_guidance':sources},ensure_ascii=False)}],schema)
+  packet={'module':module,'stage':stage,'audience':audience,'instructions':instructions,'help_level':level,
+          'authority_reference':request.form.get('authority_reference','')[:500],'published_guidance':sources}
+  if request.path.endswith('/draft-packet'):
+   response=r.app.json.response({'model':MODEL,'mode':'local draft preview','prompt':system,'source_packet':packet,'response_schema':schema})
+   response.headers['Cache-Control']='private, no-store'
+   return response
+  result=run([{'role':'system','content':system},{'role':'user','content':json.dumps(packet,ensure_ascii=False)}],schema)
   required_text=('title','purpose') if level=='field' else FIELDS
   if any(not isinstance(result.get(k),str) or (k in required_text and not result[k].strip()) or len(result[k])>(160 if k=='title' else 6000) for k in FIELDS):abort(503,'Local AI returned an invalid draft. Shorten the request and try again.')
   return {'draft':{k:result[k].strip() for k in FIELDS},'model':MODEL,'local_only':True,'notice':'Suggested text only. Review the fields, save a draft, then submit for independent review.'}

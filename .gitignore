@@ -16,6 +16,8 @@ config.json
 *.db
 *.sql
 !lab/geography/migration.sql
+!lab/scoped-proposals/awe.sql
+!lab/scoped-proposals/registry.sql
 *.dump
 *.backup
 *.tar*

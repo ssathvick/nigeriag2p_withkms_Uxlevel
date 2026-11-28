@@ -1,0 +1,85 @@
+name: km243
+x-runtime: &runtime
+  image: openg2p/openg2p-registry-celery:1.2.1
+  pull_policy: never
+services:
+  database:
+    image: postgres:16-alpine
+    pull_policy: never
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, pg_isready, -U, registry243, -d, registry243]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    environment:
+      POSTGRES_DB: registry243
+      POSTGRES_USER: registry243
+      POSTGRES_PASSWORD: ${KM243_DB:?}
+    networks: [storage]
+    volumes: [database:/var/lib/postgresql/data]
+  objects:
+    image: openg2p/minio:2023.12.23-debian-11-r2
+    pull_policy: never
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:9000/minio/health/ready]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    environment:
+      MINIO_ROOT_USER: registry243
+      MINIO_ROOT_PASSWORD: ${KM243_OBJECTS:?}
+    networks: [storage]
+    volumes: [objects:/bitnami/minio/data]
+  hub:
+    <<: *runtime
+    restart: unless-stopped
+    healthcheck: &endpoint_health
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8080/health',timeout=2)"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    entrypoint: [python, /opt/test/endpoint.py, hub]
+    environment:
+      KM243_DELIVERY_KEY: ${KM243_DELIVERY_KEY:?}
+    volumes: [./endpoint.py:/opt/test/endpoint.py:ro, hub:/state]
+    networks: [publish, delivery]
+  subscriber:
+    <<: *runtime
+    restart: unless-stopped
+    healthcheck: *endpoint_health
+    entrypoint: [python, /opt/test/endpoint.py, subscriber]
+    environment:
+      KM243_DELIVERY_KEY: ${KM243_DELIVERY_KEY:?}
+    volumes: [./endpoint.py:/opt/test/endpoint.py:ro, subscriber:/state]
+    networks: [delivery]
+  registry:
+    <<: *runtime
+    profiles: [exercise]
+    entrypoint: [python, /opt/test/send.py]
+    volumes: [./send.py:/opt/test/send.py:ro]
+    networks: [storage, publish]
+    environment:
+      REGISTRY_CELERY_WORKERS_DB_HOSTNAME: database
+      REGISTRY_EXTENSION_MODULE: openg2p_registry_reference_extension
+      REGISTRY_CELERY_WORKERS_DB_USERNAME: registry243
+      REGISTRY_CELERY_WORKERS_DB_DBNAME: registry243
+      REGISTRY_CELERY_WORKERS_DB_PASSWORD: ${KM243_DB:?}
+      REGISTRY_CORE_WEBSUB_BASE_URL: http://hub:8080
+      REGISTRY_CORE_MINIO_ENDPOINT: objects:9000
+      REGISTRY_CORE_MINIO_ACCESS_KEY: registry243
+      REGISTRY_CORE_MINIO_SECRET_KEY: ${KM243_OBJECTS:?}
+      REGISTRY_CELERY_WORKERS_WEBSUB_BASE_URL: http://hub:8080
+      REGISTRY_CELERY_WORKERS_MINIO_ENDPOINT: objects:9000
+      REGISTRY_CELERY_WORKERS_MINIO_ACCESS_KEY: registry243
+      REGISTRY_CELERY_WORKERS_MINIO_SECRET_KEY: ${KM243_OBJECTS:?}
+networks:
+  storage: {internal: true}
+  publish: {internal: true}
+  delivery: {internal: true}
+volumes:
+  database:
+  objects:
+  hub:
+  subscriber:

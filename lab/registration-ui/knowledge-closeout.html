@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% block content %}
+{% set register=prefix+'/knowledge/admin/register' %}
+<p><a href="{{register}}">Staff review register</a></p>
+<h1>Cycle 2 findings and hosted test evidence</h1>
+<p><a href="{{register}}/final-closeout">Read the final closeout summary</a></p>
+<p>28 November 2026 · OpenG2P sandbox. The release retained all 568 published guide IDs and versions. The portal team owns the sandbox procedures. Team reviewers record their own calibration and Finance exercise results.</p>
+<p><a href="{{prefix}}/knowledge/operating-standard">Read the current team operating standard</a> · <a href="{{register}}/follow-up?show=open">Open team actions</a></p><h2>Inventory and release</h2>
+<p>All 568 guides now have an explicit visibility record. The 188 missing values inherited their previous public access. The feed, library and documentation display provisional release status. The archived guide #569 returned HTTP 404. Fifteen AI reports remain attached to their original versions. Twelve match current drafts.</p>
+<p>The register export includes authority status, policy flags, dependencies, audience, role, screen, state and context keys. Of 295 contextual guides, 263 have automated routing examples, 18 are service-overview fallbacks and 11 are related workflow links. Use the team register for the current Registry sharing, integration and account-profile evidence.</p>
+<p><a href="{{register}}?export=json">Current versioned register</a> · <a href="{{register}}/closeout/staff-verification.json">Verification snapshot</a></p>
+<h2>Library preflight</h2><p><a href="{{register}}/follow-up">See the follow-up on the 501 flagged guides</a></p>
+<p>The check flagged 501 of 568 published versions. Source gaps appeared on 430 guides, boilerplate on 84, identical purpose text on 134, near-duplicate wording on 40 and terminology on five. A guide can appear under several checks. Editorial review determines the disposition of each flag. Of the 342 guides flagged for policy-sensitive content, all 342 lacked an authority reference in that baseline. The current preflight and team register show the results after remediation.</p>
+<p><a href="{{register}}/closeout/full-library-preflight.json">Dated results with guide IDs and version digests</a> · <a href="{{register}}/preflight">Run the current check</a></p>
+<h2>Hosted synthetic tests</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Observed result</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>T1 · Registry return</td><td>The creator reopened the returned synthetic household and saw correction Help #467.</td><td><a href="{{register}}/closeout/T1-returned.png">Returned record Help</a></td></tr>
+<tr><td>T2 · PBMS approval</td><td>The synthetic list showed #386 when ready to submit, #387 at Finance, #388 at Audit and #389 at CEO. The returned list showed #427. Once fully verified, Payment saw #430 while awaiting sponsor bank routing.</td><td>{% for name,label in [('draft','Ready to submit'),('submitted','Finance'),('audit','Audit'),('ceo','CEO'),('rejected','Returned'),('fully-verified','Fully verified')] %}<a href="{{register}}/closeout/T2-{{name}}.png">{{label}}</a>{{ ' · ' if not loop.last else '' }}{% endfor %}</td></tr>
+<tr><td>T3 · Previous version</td><td>Staff-only guide #570 restored v1 as v3. Its stored content matched v1 exactly. The exercise was submitted for an independent review.</td><td><a href="{{register}}/closeout/T3-restore.json">Restore history</a> · <a href="{{prefix}}/knowledge/admin/570">Open review exercise</a></td></tr>
+</tbody></table></div>
+<h2>Team review and operating decisions</h2>
+<p>Each designated reviewer records their decision, finding and evidence against the exact article version using their own account. Complete one review for each guidance level. Two reviewers independently score the ten current pilot versions, then record the reconciliation. At the time of this check, all ten were awaiting a pair of scores.</p>
+<p><a href="{{register}}?scope=calibration">Open the current calibration set</a> · <a href="{{prefix}}/knowledge/admin/398/checks">L1 field review</a> · <a href="{{prefix}}/knowledge/admin/467/checks">L2 screen review</a> · <a href="{{prefix}}/knowledge/admin/351/checks">L3 workflow review</a></p>
+<p>The G2P portal team issues the sandbox procedures for consent, reviews, programme settings and payments. Use the linked sections when making decisions. Keep independent-check packets in the sandbox and use the local Qwen workflow with fictional or redacted inputs. The original test previewed the packet without running inference.</p>
+<p><a href="{{prefix}}/knowledge/admin/467">Open the editor for the three authoring templates and Qwen packet preview</a></p>
+<h2>Simulation evidence forms</h2>
+<p>The revised examples preserve the R5 finding and test references. The team assigns the finance preparer, independent auditor and final approver. Each records their own dated action against the exercise reference. The scorecards reference the current guide versions.</p>
+<p><a href="{{register}}/simulation/register">Closeout workbook</a> · <a href="{{register}}/simulation/finance">Five Finance forms</a></p>
+{% endblock %}

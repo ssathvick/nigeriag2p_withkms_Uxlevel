@@ -2,7 +2,9 @@
 import json,re,datetime,unicodedata,math
 from urllib.parse import urlencode
 from pathlib import Path
+import km_operating_standard as operating
 import km_governance
+import km_metadata
 SEED=json.loads(Path(__file__).with_name('knowledge-seed.json').read_text(encoding='utf-8'))
 FIELDS=['module','stage','audience','title','purpose','steps','requirements','next_step','issues']
 AUDIENCES=['all','citizen','officer','verifier','supervisor']
@@ -15,7 +17,7 @@ def reference_metadata(item):
   if parsed.scheme=='https' and (parsed.hostname in ['docs.openg2p.org','g2p.wverve.in'] or parsed.hostname=='github.com' and parsed.path.startswith('/OpenG2P/openg2p-documentation/')):
    sources.append({'title':str(source.get('title','Reference'))[:160],'url':url[:1200]})
  result={'sources':sources[:8]} if sources else {}
- if item.get('scope') in ['upstream_reference','local_workflow']:result['scope']=item['scope']
+ if item.get('scope') in ['upstream_reference','local_workflow','installed']:result['scope']=item['scope']
  if re.fullmatch(r'\d{4}-\d{2}-\d{2}',item.get('sources_checked_on','')):result['sources_checked_on']=item['sources_checked_on']
  if item.get('help_level') in ('field','screen','workflow'):result['help_level']=item['help_level']
  if re.fullmatch(r'context-[a-z0-9-]+',item.get('context_key','')):result['context_key']=item['context_key']
@@ -27,28 +29,28 @@ def reference_metadata(item):
 POLICY_CLAIM = re.compile(
  r'\b(consent|eligib\w*|refus\w*|revalidat\w*|reject\w*|approv\w*|payments?|disbursements?)\b', re.I)
 def needs_authority(item):
+ if km_metadata.technical_source(item):return False
  return bool(item.get('policy_sensitive') or item.get('context_key') or
              (item.get('scope') != 'upstream_reference' and
               POLICY_CLAIM.search(' '.join(item.get(key,'') for key in FIELDS[3:]))))
 def editorial_content(item):
- result=dict(item)
- if needs_authority(item):
-  result['source_status']='Source recorded · validation pending' if item.get('authority_reference') else 'NEEDS SOURCE'
+ result={**item,**km_metadata.metadata(item)}
  return result
 def reader_content(item):
  result=dict(item)
- for key in ('source_note','authority_reference','policy_sensitive','source_status','review_dependencies'):
+ meta=km_metadata.metadata(item)
+ for k in ('visibility','provisional','release_status'):result[k]=meta[k]
+ mapping=km_metadata.mapping(item)
+ result['task_role_labels']=[km_metadata.ROLE_LABELS.get(role,role) for role in mapping['role_keys']]
+ result['audience_label']=km_metadata.ROLE_LABELS.get(item.get('audience'),item.get('audience'))
+ for key in ('technical_evidence','implementation_source','source_note','authority_reference','policy_sensitive','source_status','review_dependencies'):
   result.pop(key,None)
  # Generic template filler carries no task-specific instruction. Keep it in
  # the editor and history so reviewers can identify the affected source text.
- stock_lines = {
-  'requirements': 'The information requested by the screen and an authorised account.',
-  'next_step': 'Confirm the resulting status or saved information before continuing to the next task described on this screen.',
- }
+ stock_lines = km_metadata.STOCK
  for field,stock in stock_lines.items():
   if result.get(field,'').strip() == stock:
    result[field]=''
- if needs_authority(item):result['provisional']=True
  return result
 def install(r):
  from flask import Blueprint,g,request,abort,redirect
@@ -63,13 +65,19 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
    reviewer=None if item.get('provisional') else actor
    cur=c.execute("INSERT OR IGNORE INTO km_articles(slug,module,stage,audience,draft,version,status,author,reviewer,published,published_version,updated) VALUES(?,?,?,?,?,1,'published',?,?,?,1,?)",(item['slug'],item['module'],item['stage'],item['audience'],content,actor,reviewer,content,now))
    if cur.rowcount:c.execute("INSERT INTO km_history(article,version,action,actor,at,content) VALUES(?,1,?,?,?,?)",(cur.lastrowid,'documentation_import' if actor=='system:documentation-import' else 'initial_guidance',actor,now,content))
+  c.execute(km_metadata.DDL)
+  for row in c.execute('SELECT id,version,draft,published_version,published FROM km_articles'):
+   km_metadata.remember(c,row['id'],row['version'],row['draft'])
+   km_metadata.remember(c,row['id'],row['published_version'],row['published'])
  def permissions():
   roles=g.user.get('roles',[]) if g.user else [];staff=g.session.get('mode')=='staff'
   return {'edit':staff and (g.staff or any(role in roles for role in ['iqs-registration-officer','iqs-verification-officer','iqs-programme-supervisor'])),'review':staff and (g.staff or 'iqs-verification-officer' in roles),'publish':staff and (g.staff or 'iqs-programme-supervisor' in roles)}
  def require(action):
   r.require_user()
   if not permissions()[action]:abort(403,'Your account cannot perform this knowledge action.')
- def history(c,a,action,note=''):c.execute('INSERT INTO km_history(article,version,action,actor,at,content,note) VALUES(?,?,?,?,?,?,?)',(a['id'],a['version'],action,g.user['sub'],r.stamp(),a['draft'],note))
+ def history(c,a,action,note=''):
+  km_metadata.remember(c,a['id'],a['version'],a['draft'])
+  c.execute('INSERT INTO km_history(article,version,action,actor,at,content,note) VALUES(?,?,?,?,?,?,?)',(a['id'],a['version'],action,g.user['sub'],r.stamp(),a['draft'],note))
  def readable(content):
   if content.get('visibility','public')=='public':return True
   if not g.user or g.session.get('mode')!='staff':return False
@@ -105,9 +113,13 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
   return all(word in text for word in words)
  def published():
   result=[]
-  for row in r.rows("SELECT * FROM km_articles WHERE published IS NOT NULL AND status!='archived' ORDER BY module,stage,audience"):
+  for row in r.rows("SELECT a.*,m.metadata AS release_metadata FROM km_articles a LEFT JOIN km_version_metadata m ON m.article=a.id AND m.version=a.published_version WHERE a.published IS NOT NULL AND a.status!='archived' ORDER BY a.module,a.stage,a.audience"):
    content=json.loads(row['published'])
-   if readable(content):result.append({'id':row['id'],'slug':row['slug'],'version':row['published_version'],**reader_content(content)})
+   procedures=operating.sections_for(row['id'],row['published_version'],content)
+   if row['release_metadata']:content['visibility']=json.loads(row['release_metadata'])['visibility']
+   if readable(content):
+    article={'id':row['id'],'slug':row['slug'],'version':row['published_version'],**reader_content(content),'operating_sections':procedures}
+    result.append(article)
   return result
  @bp.get(r.PREFIX+'/api/knowledge')
  def public_api():
@@ -119,7 +131,7 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
   query=request.args.get('q','').strip()
   if len(query)>160:abort(400,'Keep searches under 160 characters.')
   if query:articles=[a for a in articles if matches(a,query)]
-  response=r.app.make_response({'articles':articles,'modules':SEED['modules'],'audiences':AUDIENCES,'notice':'Public guidance is open; staff-only guidance requires an authorised staff session. Audience filters do not grant permissions.'})
+  response=r.app.make_response({'articles':articles,'modules':SEED['modules'],'audiences':AUDIENCES,'audience_labels':km_metadata.ROLE_LABELS,'notice':'Public guidance is open; staff-only guidance requires an authorised staff session. Audience filters do not grant permissions.'})
   origin=request.headers.get('Origin','');host=origin.removeprefix('https://')
   if origin.startswith('https://') and (host=='g2p.wverve.in' or re.fullmatch(r'g2p-[a-z0-9-]+\.wverve\.in',host)):response.headers['Access-Control-Allow-Origin']=origin;response.headers['Vary']='Origin'
   response.headers['Cache-Control']='private, no-store'
@@ -147,7 +159,10 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
   if not 1<=page_number<=pages:abort(400,'This result page does not exist.')
   articles=articles[(page_number-1)*12:page_number*12]
   def page_url(n):return r.PREFIX+'/knowledge?'+urlencode({'q':request.args.get('q',''),'module':module,'audience':audience,'page':n})
-  return r.page('knowledge-library.html',articles=articles,modules=MODULES,audiences=AUDIENCES,perms=permissions(),total_published=total_published,source_guides=source_guides,q=request.args.get('q',''),module=module,audience=audience,total_matches=total_matches,page_number=page_number,pages=pages,previous_url=page_url(page_number-1) if page_number>1 else None,next_url=page_url(page_number+1) if page_number<pages else None)
+  return r.page('knowledge-library.html',articles=articles,modules=MODULES,audience_labels=km_metadata.ROLE_LABELS,audiences=AUDIENCES,perms=permissions(),total_published=total_published,source_guides=source_guides,q=request.args.get('q',''),module=module,audience=audience,total_matches=total_matches,page_number=page_number,pages=pages,previous_url=page_url(page_number-1) if page_number>1 else None,next_url=page_url(page_number+1) if page_number<pages else None)
+ @bp.get(r.PREFIX+'/knowledge/operating-standard')
+ def operating_standard():
+  return r.page('knowledge-standard.html',standard=operating.STANDARD)
  @bp.get(r.PREFIX+'/knowledge/<int:aid>')
  def article_page(aid):
   item=next((a for a in published() if a['id']==aid),None)
@@ -157,8 +172,13 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
  def export(aid):
   item=next((a for a in published() if a['id']==aid),None)
   if not item:abort(404)
-  status=' · Provisional sandbox guidance · Business validation pending' if item.get('provisional') else ''
+  status=' · Provisional sandbox guidance · Business validation pending' if item.get('provisional') and not item['operating_sections'] else ''
   body=item['title']+'\nPublished version '+str(item['version'])+status+'\n\n'+'\n\n'.join(k.replace('_',' ').title()+'\n'+item[k] for k in FIELDS if k not in ('title','module','audience','stage') and item[k])
+  if item['operating_sections']:
+   instructions=['G2P sandbox operating standard '+operating.STANDARD['edition']+' · Use these instructions for this sandbox exercise.']
+   for section in item['operating_sections']:
+    instructions.extend([section['title'], 'Responsible role · '+section['owner'], *section['steps']])
+   body='\n\n'.join(instructions)+'\n\nPublished guide text\n'+body
   response=r.app.make_response(body);response.headers['Content-Type']='text/plain; charset=utf-8';response.headers['Content-Disposition']='attachment; filename="knowledge-'+str(aid)+'-v'+str(item['version'])+'.txt"';response.headers['Cache-Control']='private, no-store';return response
  @bp.get(r.PREFIX+'/knowledge/admin')
  def admin():
@@ -171,8 +191,9 @@ CREATE TABLE IF NOT EXISTS km_history(id INTEGER PRIMARY KEY,article INTEGER NOT
  def editor(aid=None):
   require('edit');a=r.one('SELECT * FROM km_articles WHERE id=?',(aid,)) if aid else None
   if aid and not a:abort(404)
+  published_sections=operating.sections_for(aid,a['published_version'],json.loads(a['published'])) if a and a['published'] else []
   published_revision=reader_content(json.loads(a['published'])) if a and a['published'] else {}
-  return r.page('knowledge-editor.html',article=a,published_revision=published_revision,content=editorial_content(json.loads(a['draft'])) if a else {},modules=MODULES,audiences=AUDIENCES,perms=permissions(),history=r.rows('SELECT id,version,action,actor,at,note FROM km_history WHERE article=? ORDER BY id DESC',(aid,)) if aid else [])
+  return r.page('knowledge-editor.html',article=a,published_revision=published_revision,published_sections=published_sections,operating_sections=operating.sections_for(aid,a['version'],json.loads(a['draft'])) if a else [],content=editorial_content(json.loads(a['draft'])) if a else {},modules=MODULES,audience_labels=km_metadata.ROLE_LABELS,audiences=AUDIENCES,perms=permissions(),history=r.rows('SELECT id,version,action,actor,at,note FROM km_history WHERE article=? ORDER BY id DESC',(aid,)) if aid else [])
  @bp.post(r.PREFIX+'/knowledge/admin/save')
  def save():
   require('edit');aid=request.form.get('id');data={k:request.form.get(k,'').strip() for k in FIELDS}

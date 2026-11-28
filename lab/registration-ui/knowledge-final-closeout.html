@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}G2P Knowledge Management Cycle 2 Closeout{% endblock %}
+{% block content %}
+{% set knowledge=prefix+'/knowledge' %}
+{% set register=knowledge+'/admin/register' %}
+{% set followup=register+'/follow-up' %}
+<nav aria-label="Knowledge management">
+  <a href="{{register}}">Staff review register</a> · <a href="{{followup}}?show=all">All 501 guide dispositions</a>
+</nav>
+<h1>G2P Knowledge Management Cycle 2 Closeout</h1>
+<p>29 November 2026 · OpenG2P sandbox · G2P portal team</p>
+<p>The 501-guide follow-up is complete. The closeout register records a disposition for every flagged guide, with <strong>149 verified publications</strong> and <strong>zero open actions</strong>.</p>
+<p><a href="{{register}}/final-closeout/download">Download the closeout summary (Word)</a> · <a href="{{followup}}/workbook">Download the register workbook</a></p>
+
+<h2>Verified results</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Closeout result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Guide dispositions</th><td>The final automated preflight checked all 568 published guides and raised zero flags. Of the original 501, 149 were published and verified, 191 were resolved, 160 have an adopted team procedure and one was marked workflow verified.</td></tr>
+      <tr><th scope="row">Publications</th><td>The first batch released 145 revisions. Four corrected guides followed: #5 v5, #54 v6, #57 v5 and #58 v5. Each reader page showed the approved version and each text export matched the approved content byte for byte.</td></tr>
+      <tr><th scope="row">Workflow confirmations</th><td>120 assessed with 275 recorded observations. Sandbox checks verified 86 statements. The team adopted operating procedures for the other 34.</td></tr>
+      <tr><th scope="row">Technical follow-ups</th><td>All 22 original items have recorded evidence. The register shows zero outstanding native capability or physical-device checks.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The register holds the publication history and export SHA-256 for every release. Both one-time publication exceptions closed after use. The portal team resolved 39 workflow questions and 194 source requests across 231 distinct guides. In total, 312 guides link to the operating standard.</p>
+<p><a href="{{followup}}?show=published">149 verified publications</a> · <a href="{{followup}}?show=workflow">Workflow observations</a> · <a href="{{followup}}?show=retest">Technical follow-ups</a> · <a href="{{register}}/preflight">Current library preflight</a></p>
+
+<h2>Selected evidence</h2>
+<ul>
+  <li>The fictional Registry proposal reached the assigned First Reviewer’s open Stage 1 task. <a href="{{followup}}?show=retest#trace-13">Scoped proposal evidence for guides #13, #76 and #77</a></li>
+  <li>The isolated Registry event had matching sender, hub and subscriber receipts. <a href="{{followup}}?show=retest#trace-243">Delivery evidence for guide #243</a></li>
+  <li>A physical handset captured and finalized the field interview offline. The submission reached native review after reconnecting. <a href="{{followup}}?show=retest#trace-345">Field capture evidence for guide #345</a></li>
+  <li>ODK Collect downloaded the first assigned form on a physical OnePlus 12. The blank interview opened offline to the unanswered Survey sponsor question. <a href="{{followup}}?show=retest#trace-565">Handset evidence for guide #565</a></li>
+  <li>The hosted exercises verified help for returned Registry intake, synthetic PBMS handoffs through final approval and restoration of a previous guide version as a new draft. <a href="{{register}}/closeout">Hosted T1–T3 evidence</a></li>
+</ul>
+
+<h2 id="team-instructions">Instructions for the portal team</h2>
+<ol>
+  <li><strong>Update the guide and its sources.</strong> Compare the submitted and published versions. Verify the role, screen labels, prerequisites, decision, resulting state and recovery step. Link the applicable operating section and record any procedure decision.</li>
+  <li><strong>Record an independent decision.</strong> Assign a reviewer who did not author or correct the revision. The reviewer signs in with their own account and records the guide ID, version, finding and evidence. Return unsupported revisions with the exact correction. Review each changed draft again.</li>
+  <li><strong>Publish and verify the reviewed version.</strong> Open the reader page and download the text export. Check the version, visibility, approved wording and operating links. Record the date, publication history and export evidence before closing the item.</li>
+  <li><strong>Repeat affected checks after a service change.</strong> Use register dependencies when labels, roles, form versions, rules or handoffs change. Repeat the check with the assigned role and a fictional record or isolated fixture. Record the environment, states, date and non-sensitive reference. Keep private QR codes, credentials and beneficiary data out of evidence.</li>
+  <li><strong>Restore and review if a guide regresses.</strong> Restore the required version as a new draft. Compare it with the current service, repeat the relevant check and route the draft through independent review and publication.</li>
+  <li><strong>Calibrate reviewers.</strong> Two assigned reviewers independently score the same pilot versions and record their reconciliation. Apply the agreed criteria to field, screen and workflow guidance. Use preflight to identify items for editorial review.</li>
+</ol>
+<p><a href="{{knowledge}}/operating-standard#editorial">Review and publication standard</a> · <a href="{{register}}?scope=calibration">Calibration register</a></p>
+{% endblock %}

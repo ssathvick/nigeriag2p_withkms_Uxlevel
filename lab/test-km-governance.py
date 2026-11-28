@@ -3,6 +3,7 @@ import io
 import importlib.util
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 spec=importlib.util.spec_from_file_location('knowledge_tests',Path(__file__).with_name('test-knowledge.py'))
@@ -113,6 +114,102 @@ class ReviewTests(unittest.TestCase):
         flags=gov.preflight(item,peers,needs_authority)
         self.assertEqual([f[0] for f in flags],['Near-duplicate wording'])
         self.assertIn('2',flags[0][1]);self.assertNotIn('3',flags[0][1])
+    def test_human_review_is_versioned_and_source_packet_preview_does_not_generate(self):
+        from unittest.mock import patch
+        row=self.pilot('register-returned-intake')
+        self.reviewer()
+        form={'csrf':'km-csrf','kind':'editorial_review','version':row['version'],'decision':'revise','note':'Clarify the return handoff.'}
+        url=f"{self.root}/{row['id']}/checks"
+        self.assertEqual(self.client.post(url,data={**form,'version':row['version']+1}).status_code,409)
+        self.assertEqual(self.client.post(url,data=form).status_code,302)
+        event=r.one("SELECT * FROM km_governance_events WHERE article=? AND kind='editorial_review'",(row['id'],))
+        self.assertEqual((event['actor'],event['version'],json.loads(event['detail'])['decision']),('reviewer-1',row['version'],'revise'))
+        with patch('local_ai.generate',side_effect=AssertionError('preview invoked inference')):
+            packet=self.client.post('/registration/api/ai/draft-packet',data={'csrf':'km-csrf','stage':'Review',
+                'module':'register','instructions':'Check the return handoff','help_level':'screen'}).get_json()
+        self.assertTrue(packet['source_packet']['published_guidance'])
+        register=self.client.get(self.root+'/register?export=json').get_json()
+        item=next(a for a in register['articles'] if a['id']==row['id'])
+        self.assertEqual(item['governance']['visibility'],'public')
+        self.assertIn('field',item['mapping']['role_keys'])
+        self.assertIn('returnedIntake',item['mapping']['state_keys'])
+
+    def test_checked_sources_and_button_labels_do_not_mask_new_claims(self):
+        import km_metadata
+        article=self.pilot('register-theme-create')
+        d=json.loads(article['draft'])
+        if km_metadata.technical_source(d):
+            self.assertFalse(needs_authority(d))
+        d['steps']+=' A new policy requires approval.'
+        self.assertIsNone(km_metadata.technical_source(d))
+        self.assertTrue(needs_authority(d))
+        def issues(text):
+            row={'id':1,'draft':json.dumps({'module':'register','steps':text})}
+            return [kind for kind,_ in gov.preflight(row,[],needs_authority)]
+        self.assertNotIn('Terminology',issues('Use Revalidate — return to field agent.'))
+        self.assertIn('Terminology',issues('Use Revalidate — return to field agent. Ask the super admin.'))
+
+    def test_team_reference_applies_only_to_the_bound_version_and_content(self):
+        import hashlib
+        from unittest.mock import patch
+        import km_operating_standard as operating
+        data={'module':'register','steps':'Check consent for this exercise.'}
+        raw=json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+        fingerprint=hashlib.sha256(raw.encode()).hexdigest()
+        guide={'versions':{'4':fingerprint},'sections':['consent']}
+        with patch.dict(operating.STANDARD['guides'],{'991':guide}):
+            def source_gap(version,content):
+                row={'id':991,'version':version,'draft':json.dumps(content)}
+                return any(kind=='Source gap' for kind,_ in gov.preflight(row,[],needs_authority))
+            self.assertFalse(source_gap(4,data))
+            self.assertTrue(source_gap(5,data))
+            self.assertTrue(source_gap(4,{**data,'steps':'Approve a different consent decision.'}))
+            self.assertEqual(operating.sections_for(992,4,data),[])
+
+    def test_recommendation_requires_current_published_and_submitted_content(self):
+        from unittest.mock import patch
+        aid,_=self.create()
+        raw=r.one('SELECT draft FROM km_articles WHERE id=?',(aid,))['draft']
+        fingerprint=gov.operating.content_digest(json.loads(raw))
+        assessment={'recommendation':'Approve','sections':[],'diff':[],'draft_digest':fingerprint,
+                    'published_digest':fingerprint}
+        report={'linked_total':0,'team_total':0,'editorial_counts':{'corrected':0},
+                'guides':[{'id':aid,'version':1,'revision':2,'tasks':['draft'],'editorial':assessment}]}
+        url=self.root+'/register/follow-up?show=approve'
+        with TemporaryDirectory() as tmp, patch.object(gov,'__file__',str(Path(tmp)/'km_governance.py')):
+            evidence=Path(tmp)/'km-cycle2-evidence'
+            evidence.mkdir()
+            (evidence/'guide-followup.json').write_text(json.dumps(report),encoding='utf-8')
+            def listed(draft=raw,published=raw,version=2,status='in_review'):
+                r.execute('UPDATE km_articles SET draft=?,published=?,version=?,published_version=1,status=? WHERE id=?',
+                          (draft,published,version,status,aid))
+                response=self.client.get(url)
+                self.assertEqual(response.status_code,200)
+                return f'id="guide-{aid}"'.encode() in response.data
+            self.assertTrue(listed())
+            self.assertFalse(listed(version=3))
+            self.assertFalse(listed(draft='{}'))
+            self.assertFalse(listed(published='{}'))
+            self.assertFalse(listed(status='reviewed'))
+
+    def test_final_closeout_is_staff_only(self):
+        page=self.root+'/register/final-closeout'
+        download=page+'/download'
+        response=self.client.get(page)
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b'149 verified publications',response.data)
+        self.assertIn(b'Instructions for the portal team',response.data)
+        response=self.client.get(download)
+        self.assertEqual(response.status_code,200)
+        self.assertIn('G2P-KM-Cycle-2-Closeout.docx',response.headers['Content-Disposition'])
+        response.close()
+        self.login('citizen',[],'beneficiary')
+        for url in (page,download):
+            self.assertEqual(self.client.get(url).status_code,403)
+        self.client.delete_cookie('IQS-INTAKE',path='/registration')
+        for url in (page,download):
+            self.assertEqual(self.client.get(url).status_code,401)
+
     def test_privacy_authorship_and_csrf(self):
         aid,fields=self.create()
         fields.update(id=aid,version=1,help_level='field',review_dependencies='private.policy.rev3')

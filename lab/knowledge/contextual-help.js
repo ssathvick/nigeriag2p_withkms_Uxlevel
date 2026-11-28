@@ -306,7 +306,14 @@
     }
     const shown = field || article || {};
     content.scrollTop = 0;
-    if (shown.provisional || fieldHelp) {
+    if (shown.operating_sections?.length && (!fieldHelp || field)) {
+      articleBody.append(element('h4','Team operating instructions'));
+      for (const section of shown.operating_sections) {
+        const link = element('a',section.title);
+        link.href = root + '/knowledge/operating-standard#' + encodeURIComponent(section.key);
+        articleBody.append(link, element('p','Responsible role · ' + section.owner));
+      }
+    } else if (shown.provisional || fieldHelp) {
       const status = element('p','Provisional sandbox guidance · Business validation pending');
       status.className = 'ng-km-note';
       articleBody.append(status);

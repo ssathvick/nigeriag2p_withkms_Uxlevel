@@ -65,19 +65,26 @@ sudo systemctl stop "$KM_SERVICE"
 sudo cp -a "$REG/knowledge_management.py" "$REG/knowledge-seed.json" "$REG/local_ai.py" "$REG/static/local-ai.js" \
   "$REG/templates/knowledge-article.html" "$REG/templates/knowledge-library.html" \
   "$REG/templates/knowledge-editor.html" "$REG/templates/knowledge-revision.html" "$REG/templates/knowledge-admin.html" "$BACKUP/"
-for F in "$REG/km_governance.py" "$REG/templates/knowledge-register.html" "$REG/templates/knowledge-checks.html"; do
-  if [ -f "$F" ]; then sudo cp -a "$F" "$BACKUP/"; fi
+for F in "$REG/km_metadata.py" "$REG/km-context-evidence.json" "$REG/km-technical-sources.json" "$REG/km_operating_standard.py" "$REG/km-operating-standard.json" "$REG/km-cycle2-evidence" "$REG/km-simulation" "$REG/templates/knowledge-closeout.html" "$REG/templates/knowledge-final-closeout.html" "$REG/templates/knowledge-followup.html" "$REG/templates/knowledge-standard.html" "$REG/km_governance.py" "$REG/templates/knowledge-register.html" "$REG/templates/knowledge-checks.html"; do
+  if [ -e "$F" ]; then sudo cp -a "$F" "$BACKUP/"; fi
 done
 sudo "$PYTHON" "$LAB/release/merge_knowledge.py" \
   --database "$REG/intake.sqlite" --seed "$RELEASE/registration/knowledge-seed.json" \
   --apply --backup "$BACKUP/intake.sqlite"
 sudo install -m 0644 "$RELEASE/registration/km_governance.py" "$RELEASE/registration/knowledge_management.py" \
+  "$RELEASE/registration/km_metadata.py" "$RELEASE/registration/km-context-evidence.json" "$RELEASE/registration/km-technical-sources.json" \
+  "$RELEASE/registration/km_operating_standard.py" "$RELEASE/registration/km-operating-standard.json" \
   "$RELEASE/registration/knowledge-seed.json" "$RELEASE/registration/local_ai.py" "$REG/"
+sudo install -d "$REG/km-cycle2-evidence" "$REG/km-simulation"
+sudo install -m 0644 "$RELEASE/registration/km-cycle2-evidence/"* "$REG/km-cycle2-evidence/"
+sudo install -m 0644 "$RELEASE/registration/km-simulation/"* "$REG/km-simulation/"
 sudo install -m 0644 "$RELEASE/registration/static/local-ai.js" "$REG/static/"
 sudo install -m 0644 "$RELEASE/registration/templates/"knowledge-*.html "$REG/templates/"
 sudo systemctl start "$KM_SERVICE"
 curl --fail --silent --show-error "https://$PLATFORM_HOST/registration/health"
 ```
+
+The public package includes the Cycle 2 closeout summary. To enable the detailed follow-up register and hosted evidence on a staff installation, install the approved evidence bundle from the G2P portal team into `$REG/km-cycle2-evidence`. Keep that directory outside the static documentation root.
 
 Run the preview again before resuming publishing work. A repeated merge of the same release should report no inserts or updates. Confirm that the anonymous API exposes public guidance and that the signed-in library still enforces access to staff-only articles. The docs and Help work with published guidance and have no model dependency.
 

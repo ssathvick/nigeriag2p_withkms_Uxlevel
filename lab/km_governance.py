@@ -1,10 +1,14 @@
 """Staff-only, version-specific evidence in the KMS editorial workspace."""
+import km_metadata
+import km_operating_standard as operating
 import hashlib
+from datetime import datetime, timezone
 import json
 import re
 from collections import Counter
 from urllib.parse import urlencode
-from flask import abort, g, redirect, request
+from pathlib import Path
+from flask import abort, g, redirect, request, send_file
 
 RUBRICS = {
     'field': [('Meaning and purpose',25),('Value or selection',35),('Format and limits',20),('Unknown or invalid value',20)],
@@ -42,7 +46,7 @@ def linked_keys(row):
     data=json.loads(row['draft'])
     keys=[key for key,slugs in DEPENDENCIES.items() if slug in slugs]
     if data.get('context_key'): keys.append(data['context_key'])
-    keys.extend(data.get('review_dependencies',[]))
+    keys.extend(km_metadata.metadata(data)['review_dependencies'])
     return sorted(set(keys))
 
 def score_result(level, marks):
@@ -55,30 +59,42 @@ def score_result(level, marks):
 def normal(text):
     return ' '.join(re.findall(r'\w+', text.casefold()))
 
-def preflight(row, peers, authority_check):
+def comparison_fields(row):
+    d=json.loads(row['draft'])
+    body=' '.join(d.get(k,'') for k in ('purpose','steps','requirements','next_step','issues'))
+    return row['id'],d.get('module'),normal(d.get('purpose','')),set(normal(body).split()),d.get('stage'),d.get('audience'),normal(body)
+
+def preflight(row, peers, authority_check, index=None):
     data=json.loads(row['draft'])
     body=' '.join(data.get(k,'') for k in ('purpose','steps','requirements','next_step','issues'))
     issues=[]
-    if authority_check(data) and not data.get('authority_reference'):
+    if authority_check(data) and not data.get('authority_reference') and not operating.sections_for(row['id'],row['version'] if 'version' in row.keys() else None,data):
         issues.append(('Source gap','Record the controlling source for policy review.'))
+    for field,stock in km_metadata.STOCK.items():
+        if normal(stock) in normal(data.get(field,'')):
+            issues.append(('Boilerplate', 'Replace the generic '+field.replace('_',' ')+' with a task-specific instruction.'))
     patterns=[('Boilerplate',r'\b(?:lorem ipsum|tbd|todo|insert (?:text|instructions) here|follow (?:the )?(?:standard|approved) procedure)\b'),
               ('Terminology',r'\b(?:revalidate|super admin|first level validator)\b')]
     for name,pattern in patterns:
-        match=re.search(pattern,body+' '+data.get('title',''),re.I)
+        wording=body+' '+data.get('title','')
+        if name=='Terminology' and data.get('module')=='register':
+            wording=wording.replace('Revalidate — return to field agent','')
+        match=re.search(pattern,wording,re.I)
         if match: issues.append((name,'Check this wording against the approved terminology or procedure: '+match.group()))
     purpose=normal(data.get('purpose',''))
-    matches=[str(p['id']) for p in peers if p['id']!=row['id'] and purpose and
-             normal(json.loads(p['draft']).get('purpose',''))==purpose]
+    index=index if index is not None else [comparison_fields(p) for p in peers]
+    # The library intentionally serves a shared task purpose to different audiences.
+    # Keep flagging copies in the same audience, across services, or with identical bodies.
+    purpose_peers=[peer for peer in index if peer[0]!=row['id'] and purpose and peer[2]==purpose]
+    role_variants={i for i,module,_,_,stage,audience,peer_body in purpose_peers
+                   if module==data.get('module') and stage==data.get('stage') and audience and
+                   data.get('audience') and audience!=data['audience'] and peer_body!=normal(body)}
+    matches=[str(peer[0]) for peer in purpose_peers if peer[0] not in role_variants]
     if matches: issues.append(('Duplicate wording','Identical purpose in guide(s) '+', '.join(matches)+'. Check whether the overlap is intentional.'))
     tokens=set(normal(body).split())
     if len(tokens)>=12:
-        similar=[]
-        for peer in peers:
-            if peer['id']==row['id'] or str(peer['id']) in matches:continue
-            other=json.loads(peer['draft'])
-            if other.get('module')!=data.get('module'):continue
-            words=set(normal(' '.join(other.get(k,'') for k in ('purpose','steps','requirements','next_step','issues'))).split())
-            if len(tokens & words)/len(tokens | words)>=0.85:similar.append(str(peer['id']))
+        similar=[str(i) for i,module,_,words,_,_,_ in index if i!=row['id'] and i not in role_variants and module==data.get('module')
+                 and str(i) not in matches and len(tokens & words)/len(tokens | words)>=0.85]
         if similar:issues.append(('Near-duplicate wording','Compare overlapping wording with guide(s) '+', '.join(similar)+'.'))
     return issues
 
@@ -136,6 +152,116 @@ def install(r,bp,require,permissions,authority_check):
         result=r.rows(sql+(' WHERE article=?' if aid else '')+' ORDER BY id DESC',(aid,) if aid else ())
         for e in result:e['detail']=json.loads(e['detail'])
         return visible_events(result,g.user['sub'])
+    def followup_file(name):
+        module=Path(__file__).resolve()
+        runtime=module.parent/'km-cycle2-evidence'
+        directory=runtime if runtime.is_dir() else next(
+            (parent/'docs/current/kms-feedback/cycle2' for parent in module.parents[1:]
+             if (parent/'docs/current/kms-feedback/cycle2').is_dir()),runtime)
+        path=directory/name
+        if path.is_file():
+            return path
+        abort(404,'This installation has no copy of the requested closeout file.')
+
+    @bp.get(root+'/register/follow-up')
+    def guide_followup():
+        require('edit')
+        category=request.args.get('show','open')
+        aliases={'ooru':'workflow-decisions','owner':'workflow-decisions','authority':'source-decisions','retest-ooru':'retest-decisions'}
+        if category in aliases:
+            return redirect(request.path+'?show='+aliases[category])
+        allowed={'open','draft','all','workflow','verified','technical','device','retest','decisions',
+                 'workflow-decisions','source-decisions','retest-decisions','linked','approve','return','published'}
+        if category not in allowed:abort(400)
+        report=json.loads(followup_file('guide-followup.json').read_text(encoding='utf-8'))
+        live={row['id']:row for row in r.rows("SELECT id,version,published_version,draft,published FROM km_articles WHERE status='in_review'")}
+        recommendations=Counter()
+        for article in report['guides']:
+            assessment=article.get('editorial')
+            if assessment:
+                row=live.get(article['id'])
+                article['review_current']=bool(row and row['version']==article['revision'] and
+                    row['published_version']==article['version'] and
+                    operating.content_digest(json.loads(row['draft']))==assessment['draft_digest'] and
+                    row['published'] and operating.content_digest(json.loads(row['published']))==assessment['published_digest'])
+                if article['review_current']:recommendations[assessment['recommendation']]+=1
+        def matches(article):
+            workflow=article.get('workflow',{})
+            decision=article.get('decision',{})
+            if category=='all':return True
+            if category=='open':return bool(article['tasks'])
+            if category=='published':return article.get('editorial',{}).get('publication',{}).get('state')=='Published and verified'
+            if category in ('approve','return'):
+                return article.get('review_current') and article['editorial']['recommendation'].lower()==category
+            if category=='workflow':return bool(workflow)
+            if category=='linked':return bool(decision)
+            if category=='decisions':return bool(decision) and not decision.get('supplement')
+            if category=='source-decisions':return decision.get('source')
+            if category=='workflow-decisions':return decision.get('workflow')
+            if category=='retest-decisions':return workflow.get('retest') and decision.get('workflow')
+            return category in article['tasks'] or workflow.get(category)
+        return r.page('knowledge-followup.html',report=report,items=[a for a in report['guides'] if matches(a)],
+                      category=category,standard=operating.STANDARD,recommendations=recommendations)
+
+    @bp.get(root+'/register/follow-up/workbook')
+    def guide_followup_workbook():
+        require('edit')
+        response=send_file(followup_file('Guide-review-actions.xlsx'),as_attachment=True)
+        response.headers['Cache-Control']='private, no-store'
+        return response
+
+    @bp.get(root+'/register/closeout')
+    def cycle2_closeout():
+        require('edit')
+        return r.page('knowledge-closeout.html')
+
+    @bp.get(root+'/register/final-closeout')
+    def cycle2_final_closeout():
+        require('edit')
+        return r.page('knowledge-final-closeout.html')
+
+    @bp.get(root+'/register/final-closeout/download')
+    def cycle2_final_closeout_download():
+        require('edit')
+        response=send_file(followup_file('G2P-KM-Cycle-2-Closeout.docx'),as_attachment=True)
+        response.headers['Cache-Control']='private, no-store'
+        return response
+
+    @bp.get(root+'/register/closeout/<name>')
+    def cycle2_evidence(name):
+        require('edit')
+        files={'full-library-preflight.json','staff-verification.json','T3-restore.json',
+               'T1-returned.png','T2-draft.png','T2-submitted.png','T2-audit.png','T2-ceo.png',
+               'T2-rejected.png','T2-fully-verified.png','KM565-offline-blank.png'}
+        if name not in files:abort(404)
+        response=send_file(followup_file(name))
+        response.headers['Cache-Control']='private, no-store'
+        return response
+    @bp.get(root+'/register/simulation/<kind>')
+    def simulation_form(kind):
+        require('edit')
+        names={'finance':'Finance_Procedures_Simulation.pdf','register':'Closeout_Register_Simulation.xlsx'}
+        if kind not in names:abort(404)
+        directory=Path(__file__).resolve().parent/'km-simulation'
+        if not directory.is_dir():
+            directory=Path(__file__).resolve().parents[1]/'docs/current/kms-feedback/simulation'
+        return send_file(directory/names[kind],as_attachment=True,max_age=0)
+
+    @bp.get(root+'/register/preflight')
+    def library_preflight():
+        require('edit')
+        published=r.rows("SELECT id,slug,published_version AS version,published AS draft FROM km_articles WHERE published IS NOT NULL AND status!='archived' ORDER BY id")
+        results=[]
+        totals=Counter()
+        index=[comparison_fields(row) for row in published]
+        for row in published:
+            issues=preflight(row,published,authority_check,index)
+            totals.update(set(kind for kind,_ in issues))
+            results.append({'id':row['id'],'version':row['version'],'digest':digest(row['draft']),'issues':issues})
+        return {'generated_at':datetime.now(timezone.utc).isoformat(),'scope':'Current published versions',
+                'articles_checked':len(results),'articles_flagged':sum(bool(a['issues']) for a in results),
+                'flagged_guides_by_check':dict(totals),'articles':results}
+
     @bp.get(root+'/register')
     def governance_register():
         require('edit')
@@ -146,6 +272,8 @@ def install(r,bp,require,permissions,authority_check):
         if len(query)>160 or len(dep)>160 or level not in ('',*RUBRICS) or scope not in ('','calibration','ai'):
             abort(400,'Invalid register filter.')
         ev=events()
+        metadata_by_version={(v['article'],v['version']):json.loads(v['metadata'])
+                             for v in r.rows('SELECT * FROM km_version_metadata')}
         evidence=Counter((e['article'],e['version'],e['kind']) for e in ev)
         items=[]
         for a in rows():
@@ -157,12 +285,19 @@ def install(r,bp,require,permissions,authority_check):
             hay=' '.join([a['slug'],d['title'],d['stage'],d['module'],*keys]).casefold()
             if query and not all(word in hay for word in query.split()): continue
             items.append(dict(id=a['id'],version=a['version'],title=d['title'],module=d['module'],stage=d['stage'],
-                              level=d.get('help_level','reference'),status=a['status'],updated=a['updated'],dependencies=keys,
+                              level=d.get('help_level','reference'),status=a['status'],mapping=km_metadata.mapping(d,a['slug']),
+                              governance=metadata_by_version.get((a['id'],a['version']),km_metadata.metadata(d)),updated=a['updated'],dependencies=keys,
                               ai=evidence[a['id'],a['version'],'ai'],scores=evidence[a['id'],a['version'],'score']))
+            procedures=operating.sections_for(a['id'],a['version'],d)
+            if procedures:
+                items[-1]['governance']={**items[-1]['governance'],'source_status':operating.reference(procedures),
+                                          'authority_status':'Sandbox procedure adopted','operating_sections':procedures}
         cases=r.rows('SELECT * FROM km_change_cases ORDER BY id DESC')
         if request.args.get('export')=='json':
             ids={i['id'] for i in items}
-            return {'articles':items,'records':[e for e in ev if e['article'] in ids],
+            return {'articles':items,'editorial_decisions':[row for row in r.rows(
+                    "SELECT article,version,action AS decision,actor AS reviewer,note AS comments,at FROM km_history WHERE action IN ('review','return') ORDER BY id") if row['article'] in ids],
+                    'records':[e for e in ev if e['article'] in ids],
                     'changes':[dict(case,targets=r.rows('SELECT article,version FROM km_change_targets WHERE change_id=? ORDER BY article',(case['id'],))) for case in cases if not dep or case['dependency']==dep]}
         return r.page('knowledge-register.html',items=items,query=query,dep=dep,level=level,scope=scope,cases=cases,perms=permissions())
     @bp.get(root+'/<int:aid>/checks/input')
@@ -172,7 +307,7 @@ def install(r,bp,require,permissions,authority_check):
         if not row:abort(404)
         data=json.loads(row['draft'])
         response=r.app.json.response({'slug':row['slug'],'version':row['version'],'digest':digest(row['draft']),
-            'article':data,'units':text_units(data)})
+            'article':data,'units':text_units(data),'operating_sections':operating.sections_for(aid,row['version'],data)})
         response.headers['Content-Disposition']=f'attachment; filename="guide-{aid}-v{row["version"]}-review-input.json"'
         return response
     @bp.get(root+'/<int:aid>/checks')
@@ -184,7 +319,7 @@ def install(r,bp,require,permissions,authority_check):
         assessments=events(aid)
         current=[e for e in assessments if e['version']==row['version']]
         cases=r.rows('SELECT c.*,t.version FROM km_change_cases c JOIN km_change_targets t ON t.change_id=c.id WHERE t.article=? ORDER BY c.id DESC',(aid,))
-        return r.page('knowledge-checks.html',article=row,data=d,keys=linked_keys(row),rubric=RUBRICS.get(d.get('help_level'),[]),
+        return r.page('knowledge-checks.html',article=row,data=d,operating_sections=operating.sections_for(aid,row['version'],d),technical_source=km_metadata.technical_source(d),keys=linked_keys(row),rubric=RUBRICS.get(d.get('help_level'),[]),
             issues=preflight(row,[p for p in rows() if p['status']!='archived'],authority_check),events=assessments,cases=cases,perms=permissions(),
             already=any(e['kind']=='score' and e['actor']==g.user['sub'] for e in current),
             can_reconcile=sum(e['kind']=='score' for e in current)>=2)
@@ -192,7 +327,7 @@ def install(r,bp,require,permissions,authority_check):
     def save_check(aid):
         require('review')
         kind=request.form.get('kind')
-        if kind not in ('score','reconcile','impact'): abort(400)
+        if kind not in ('score','reconcile','impact','editorial_review'): abort(400)
         actor=g.user['sub'];note=request.form.get('note','').strip()
         if not 4<=len(note)<=1500:abort(400,'Give a review finding or reconciliation reason (4–1500 characters).')
         with r.db() as c:
@@ -203,6 +338,11 @@ def install(r,bp,require,permissions,authority_check):
             if row['author']==actor:abort(403,'A different staff member must review this guide.')
             detail={'note':note}
             previous=c.execute("SELECT actor FROM km_governance_events WHERE article=? AND version=? AND kind='score'",(aid,row['version'])).fetchall()
+            if kind=='editorial_review':
+                if row['status']=='archived':abort(409,'This guide is archived.')
+                decision=request.form.get('decision')
+                if decision not in ('retain','revise','refer to authority'):abort(400,'Choose a review decision.')
+                detail['decision']=decision
             if kind=='score':
                 if any(s['actor']==actor for s in previous) or len(previous)>=2: abort(409,'The reviewer score is already recorded or this pair is complete.')
                 level=json.loads(row['draft']).get('help_level')

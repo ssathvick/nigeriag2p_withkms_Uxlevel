@@ -15,10 +15,16 @@ for (const article of catalog) {
 assert.equal(typed.size,catalog.length);
 assert.equal(new Set(catalog.map(entry => entry.group === 'imports' ? 'register' : entry.group)).size,18);
 
+const evidence = {};
 const check = (input, slug, field) => {
   const actual = resolve(input);
   assert.equal(actual?.slug, 'context-' + slug, JSON.stringify(input));
   assert(typed.has(actual.slug));
+  for (const key of [actual.slug, actual.fieldSlug].filter(Boolean)) {
+    const {service, path, hash, role, ...state} = input;
+    const sample = {service, screen_key:path || '/', route:hash || null, role_key:role || null, state_keys:state};
+    (evidence[key] ||= []).push(sample);
+  }
   if (field) {
     assert.equal(actual.fieldSlug, 'context-' + field, JSON.stringify(input));
     assert.equal(typed.get(actual.fieldSlug)?.help_level,'field');
@@ -296,3 +302,48 @@ for (const [role, guide] of Object.entries({field:'registration-start',officer:'
 }
 registry('/register/household/example','history',{section:'Record version history'});
 registry('/register/household/example','record-change-list',{section:'Change requests'});
+
+// Preserve the screen and state behind the closeout evidence, including field-specific bindings.
+for (const [field, parent, key] of [
+ ['State / FCT','location','state'],['Local government area','location','lga'],['Ward','location','ward'],
+ ['Latitude','location','latitude'],['Device capture time (UTC)','location','location-time'],
+ ['Enumeration area','consent','enumeration-area'],['Survey sponsor','consent','survey-sponsor'],
+ ['Respondent name','consent','survey-respondent'],['Date of birth','members','member-age'],
+ ['NIN tracking number','members','member-nin'],['Bank verification number (11 digits)','members','member-banking'],
+ ['Monthly household income','income','monthly-income'],['Main source of household income','income','income-source'],
+ ['Major shocks experienced','income','household-shock'],['Health insurance status','vulnerability','insurance-status'],
+ ['Chronic illness','vulnerability','health-response'],['Asset type','assets','asset-response'],['Crops grown','assets','crops-grown']
+]) registry('/intake-form/household/new/example',parent,{role:'field',field},key);
+registry('/intake-form/household/new/example','headship',{section:'Household headship'});
+registry('/intake-form/household/new/example','programmes',{section:'Household programmes'});
+for(const [field,key] of [['Source name','mapping-source'],['Destination register','mapping-destination'],
+ ['How to receive records','mapping-connection'],['Available for new imports','mapping-availability'],['Transform','mapping-rules']])
+ imports('source',{tab:'Sources and mappings',field},key);
+imports('batch',{batch:true});imports('start',{tab:'New import',field:'Choose a beneficiary data file'},'file-choice');
+pbms('flow',{hash:'#programme-flow'});pbms('flow-open',detail);
+pbms('analytics',{hash:'#programme-analytics'});pbms('programme-editor',{dialog:'Edit programme'});
+pbms('flow-submit',{...detail,role:'payment',canSubmitList:true},undefined);
+pbms('finance',{...detail,role:'finance',listStatus:'Awaiting Finance',canDecideList:true});
+pbms('audit',{...detail,role:'audit',listStatus:'Awaiting Audit',canDecideList:true});
+pbms('ceo',{...detail,role:'ceo',listStatus:'Awaiting CEO',canDecideList:true});
+registry('/intake-form/household/submission/example','returned-intake',{role:'field',intakeEditor:true,returnedIntake:true});
+check({service:'awe',path:'/requests'},'awe-requests');
+check({service:'awe',path:'/requests/example'},'awe-detail');
+check({service:'staff-portal',path:'/'},'staff-portal-services');
+check({service:'g2p',path:'/registration/knowledge'},'knowledge-browse');
+
+registry('/configuration/unlisted','setup');
+registry('/intake-form/individual/new/example','identity',{section:'Identity'});
+registry('/intake-form/household/new/example','survey',{intakeSection:true});
+registry('/intake-form/household/new/example','intake',{field:'Accuracy confirmation'},'accuracy-confirm');
+imports('batch',{batch:true,importRowField:true},'source-row-value');
+pbms('flow',{hash:'#programme-flow',field:'Programme'},'programme-selector');
+pbms('finance',{...detail,role:'finance',listStatus:'Awaiting Finance',canDecideList:true,field:'Supporting document'},'supporting-doc');
+pbms('flow-correct',{...detail,role:'pbms-admin',listStatus:'Returned for correction',correctList:true,field:'Correction reason'},'correction-reason');
+for(const [field,key] of [['The household details are complete.','case-completeness'],['I understand this approves registration only.','case-registration-only']])
+  check({service:'g2p',path:'/registration/staff',role:'verifier',field},'review-case-checks','review-'+key);
+
+if (process.argv.includes('--export-mappings')) {
+  require('node:fs').writeFileSync(require('node:path').join(__dirname,'../km-context-evidence.json'),
+    JSON.stringify({scenarios:evidence,library:Object.fromEntries(require('./screen-guide-mappings.json').map(row=>[row.slug,row.contexts]))},null,2)+'\n');
+}

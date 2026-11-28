@@ -1,12 +1,20 @@
 # KMS V0.2 sandbox closeout and simulation
 
+## Cycle 2 final closeout
+
+The 501-guide follow-up closed with 149 verified publications and zero open actions. The team assessed 120 workflow checks and recorded evidence for all 22 original technical follow-ups. The closeout includes the ongoing review, publication, retesting and version recovery steps.
+
+[Final closeout summary in the staff portal](https://g2p.wverve.in/registration/knowledge/admin/register/final-closeout) · [Download the final closeout summary](cycle2/G2P-KM-Cycle-2-Closeout.docx)
+
+The authenticated staff portal holds the versioned action register, its workbook and the hosted test screenshots. For another staff installation, use the approved evidence bundle held by the G2P portal team.
+
 The V0.2 sandbox review covered 56 findings. Ten were fixed in the sandbox and thirteen were verified as addressed. Thirty-three await approval or external evidence. The five Finance procedures passed sandbox testing and await authorised signatures. [V0.2 closeout report](./Swift_G2P_KMS_Response_to_V0.2_Sandbox_Baseline_26Nov2026_R5.pdf) · [Official Finance sign-off form](./Swift_G2P_KMS_Finance_Signoff_26Nov2026.pdf)
 
-## Showcase
+## Cycle 2 simulation forms
 
-The simulation workbook links all 33 open findings to their R5 closure requirements, fictional decisions and sample evidence. The five-page Finance example uses typed fictional signatures and records the simulated controls and effective dates alongside prior sandbox evidence. [Simulated closeout register](./simulation/Swift_G2P_KMS_V0.2_Simulated_Closeout_Register_27Nov2026_Verified.xlsx) · [Simulated Finance sign-offs](./simulation/Swift_G2P_KMS_Simulated_Finance_Signoffs_27Nov2026_Verified.pdf)
+[Closeout register simulation](simulation/Closeout_Register_Simulation.xlsx) · [Finance procedure simulation](simulation/Finance_Procedures_Simulation.pdf)
 
-Open **Showcase** in the workbook, then follow a finding from **Source Requirements** to **Synthetic Evidence**. The workbook also includes ten synthetic reviewer pairs, five example PBMS Help checks, twelve workflow revision examples and 893 article-level fixture rows. The simulated outcomes are labelled throughout. Operational decisions remain in the official approval process.
+The register retains the 27 November baseline IDs and lists the published versions for two independent human reviewers. Finance supplies the procedure, delegated roles, timing and retention terms for each of the five examples. Proposed checks and historical sandbox observations are labelled separately. Current reviewer decisions and source dependencies are available in the authenticated staff review register.
 
 ## Sandbox implementation
 

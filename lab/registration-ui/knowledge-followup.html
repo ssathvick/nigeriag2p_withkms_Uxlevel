@@ -1,0 +1,56 @@
+{% extends 'base.html' %}{% block content %}
+{% set root=prefix+'/knowledge/admin' %}
+<p><a href="{{root}}/register">Staff review register</a> · <a href="{{prefix}}/knowledge/operating-standard">G2P sandbox operating standard 1.0</a></p>
+<h1>Flagged guides and outstanding actions</h1>
+<p><a href="{{root}}/register/final-closeout">Cycle 2 final closeout summary</a></p>
+<p>{{report.date}} · {{report.total}} flagged guides. The portal team has issued operating instructions for all {{report.team_workflow}} former workflow questions and {{report.team_source}} source requests. They cover {{report.team_total}} distinct guides. Another {{report.linked_total-report.team_total}} guides with earlier screen evidence now link to the applicable section.</p>
+<p><strong>{{report.open}} guides need action.</strong> {{report.draft}} have an editorial revision awaiting a different team reviewer. Native capability checks outstanding: {{report.workflow_technical}}. Physical handset checks outstanding: {{report.workflow_device}}.</p>
+<p><a href="{{root}}/register/follow-up/workbook">Download the filterable workbook</a> · <a href="{{prefix}}/knowledge/operating-standard#editorial">How to review and publish a guide</a> · <a href="{{root}}/register/preflight">Run the published-library preflight</a></p>
+<h2>Editorial recommendations</h2>
+{% if report.publication_review and report.publication_review.cohort %}
+{% set batch=report.publication_review %}
+<p>Original publication batch of {{batch.cohort}} guides. {{batch.published}} published and verified, {{batch.awaiting}} awaiting independent approval and {{batch.returned}} returned by the reviewer{% if batch.other %}, with {{batch.other}} other outcomes recorded{% endif %}.</p>
+{% if batch.corrected_publications %}<p>{{batch.corrected_publications.finding}}</p>{% endif %}
+{% if batch.last_check %}<p>{{batch.last_check.finding}}</p>{% endif %}
+{% if batch.assigned_editorial_approval %}<p>Codex recorded {{batch.assigned_editorial_approval}} editorial approvals at the portal owner's direction.{% if batch.published %} <a href="?show=published">View the verified publications</a>.{% else %} The editor requires an independent approval before publication.{% endif %}</p>{% endif %}
+{% endif %}
+<p>{{report.draft}} guides have outstanding editorial actions. Recommendations apply to the current submitted and published versions. Reviewers record their decisions in the guide editor.</p>
+<p><a href="?show=approve">Recommended for approval ({{recommendations['Approve']}})</a> · <a href="?show=return">Recommended for return ({{recommendations['Return']}})</a> · <a href="?show=draft">Open editorial actions ({{report.draft}})</a></p>
+<h2>Workflow evidence</h2>
+<p>{{report.workflow_total}} workflow checks have recorded observations. {{report.workflow_verified}} have a verified workflow statement. Of the original {{report.workflow_retest}} technical follow-ups, {{report.retest_complete}} have evidence for the original test. Each remaining item records the team's operating decision and the outstanding test.</p>
+<form method="get"><label>Show <select name="show">{% for key,label in [('open','Outstanding actions'),('approve','Recommend approval'),('return','Recommend return'),('published','Verified batch publications'),('decisions','All former decision requests'),('linked','All guides linked to the standard'),('source-decisions','Former source requests'),('workflow-decisions','Former workflow questions'),('workflow','All 120 workflow checks'),('verified','Verified workflow statements'),('retest','Original 22 technical follow-ups'),('retest-decisions','Team decisions from the 22 retests'),('technical','Native capability evidence outstanding'),('device','Physical device setup'),('draft','Independent editorial review'),('all','All 501 guides')] %}<option value="{{key}}" {% if category==key %}selected{% endif %}>{{label}}</option>{% endfor %}</select></label> <button>Filter</button></form>
+<p>{{items|length}} guides</p>
+<div class="table-wrap"><table><thead><tr><th>Guide and version</th><th>Status</th><th>Responsible role</th><th>Operating instructions and evidence</th></tr></thead><tbody>
+{% for a in items %}<tr id="guide-{{a.id}}"><td><a href="{{root}}/{{a.id}}">#{{a.id}} {{a.title}}</a><br>{{a.module}} · Published v{{a.version}}{% if a.revision %} · Review v{{a.revision}}{% endif %}</td><td>{{a.status}}</td><td>{{a.owner}}</td><td>
+{% if a.editorial %}
+{% if a.editorial.editorial_decision %}
+{% set decision=a.editorial.editorial_decision %}
+<p><strong>Assigned editorial decision · {{decision.result}} v{{decision.version}}</strong> · {{decision.actor}} · {{decision.at}}</p>
+{% if decision.reason and a.editorial.previous_return_reason %}<p>{{decision.reason}}</p>{% endif %}
+{% endif %}
+{% if a.editorial.previous_return_reason %}<p><strong>Finding addressed in this revision</strong> · {{a.editorial.previous_return_reason}}</p>{% endif %}
+{% set release=a.editorial.publication %}
+{% if release and release.state != 'Awaiting independent approval' %}
+<p><strong>{{release.state}}</strong>{% if release.reviewed_at %} · {{release.reviewed_at}}{% endif %}</p>
+{% if release.reason %}<p><strong>Return reason</strong> · {{release.reason}}</p>{% endif %}
+{% if release.review_reason %}<p><strong>Independent review finding</strong> · {{release.review_reason}}</p>{% endif %}
+{% if release.reader %}<p>{{release.basis}} · Published v{{release.version}} · {{release.published_at_ist}} · <a href="{{release.reader}}">Reader version</a> · <a href="{{release.export}}">Text export</a> · <a href="{{root}}/{{a.id}}/history/{{release.history_id}}">Publication history</a></p>
+<details><summary>Verification details</summary>Previous published version v{{release.previous_version}}. Reader page and text export verified at {{release.verified_at_ist}}. Export SHA-256 <code style="overflow-wrap:anywhere">{{release.export_sha256}}</code>.</details>{% endif %}
+{% endif %}
+{% if a.review_current %}
+<strong>Recommend {{a.editorial.recommendation|lower}} · draft v{{a.revision}}</strong>
+<p>{{a.change}}</p>
+{% if a.editorial.return_reason %}<p><strong>Return reason</strong> · {{a.editorial.return_reason}}</p>{% endif %}
+<p><strong>Reviewer check</strong> · {{a.editorial.check}}</p>
+<p><strong>Evidence</strong> · {{a.editorial.evidence}}</p>
+{% if a.editorial.test_trace_guide %}<p><a href="?show=draft#trace-{{a.editorial.test_trace_guide}}">View the dated screen and role evidence for this test</a></p>{% endif %}
+<p>Compared with G2P sandbox operating standard 1.0 · {% for key in a.editorial.sections %}<a href="{{prefix}}/knowledge/operating-standard#{{key}}">{{standard.sections[key].title}}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<details><summary>Compare published v{{a.version}} with submitted v{{a.revision}} ({{a.editorial.diff|length}} changed fields)</summary>
+{% for x in a.editorial.diff %}<h3>{{x.field|replace('_',' ')|capitalize}}</h3><p>Published v{{a.version}}</p><div style="white-space:pre-line">{{x.before or 'Empty field'}}</div><p>Submitted v{{a.revision}}</p><div style="white-space:pre-line">{{x.after or 'Empty field'}}</div>{% endfor %}</details>
+{% elif not release.reader %}<p>The recorded comparison is historical. Open the editor to check the current versions and review status.</p>{% endif %}
+{% endif %}
+{% if a.decision and not a.editorial %}<strong>Team decision in force</strong><ul>{% for key in a.decision.sections %}<li><a href="{{prefix}}/knowledge/operating-standard#{{key}}">{{standard.sections[key].title}}</a> · {{standard.sections[key].owner}}</li>{% endfor %}</ul>{% endif %}
+{% if a.workflow %}<p>{{a.workflow.summary}}</p>{% if a.workflow.retest %}<p><strong>{{a.workflow.retest_outcome}}</strong><br>Original test · {{a.workflow.original_technical}}</p>{% endif %}
+<details id="trace-{{a.id}}"><summary>Screen and role evidence ({{a.workflow.observations|length}})</summary><ul>{% for ev in a.workflow.observations %}<li>{{ev.at}} · {{ev.role}}<br><code style="overflow-wrap:anywhere">{{ev.screen}}</code><br>{{ev.details}} {{ev.labels}}</li>{% endfor %}</ul>{% if a.workflow.screenshot %}<p><a href="{{root}}/register/closeout/{{a.workflow.screenshot}}">View the blank form open offline on the handset</a></p>{% endif %}</details>{% endif %}
+{% if a.tasks and not a.editorial %}<p>{{a.action}}</p>{% elif a.editorial and a.workflow and a.workflow.technical %}<p>{{a.workflow.technical}}</p>{% endif %}{% if a.excerpt %}<details><summary>Original flagged wording</summary>{{a.excerpt}}</details>{% endif %}
+</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
