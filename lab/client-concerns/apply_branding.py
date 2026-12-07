@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,re,sys,sqlite3,datetime,shutil
 sys.path.insert(0,'/opt/openg2p-lab/registration');import registration_app as r
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');backup=Path('/opt/openg2p-lab/backups')/('client-concerns-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(mode=0o700)
+src=Path('/opt/nsipa-current/lab');backup=Path('/opt/openg2p-lab/backups')/('client-concerns-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(mode=0o700)
 (src/'client-concerns/backup-location.txt').write_text(str(backup))
 with sqlite3.connect(r.ROOT/'intake.sqlite') as c,sqlite3.connect(backup/'intake.sqlite') as b:c.backup(b)
 for name in ['registration_app.py','registration_workspaces.py']:shutil.copy2(r.ROOT/name,backup/name)

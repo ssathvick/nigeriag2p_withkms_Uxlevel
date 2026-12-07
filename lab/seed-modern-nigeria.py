@@ -1,5 +1,5 @@
 import json,sys,subprocess,uuid
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 fixture=json.load(open('/opt/openg2p-lab/nigeria-fixtures.json'))
 def q(s):return "'"+str(s).replace("'","''")+"'"
@@ -19,7 +19,7 @@ for i,p in enumerate(fixture['people']):
   vals=[hid,p['household_id'],p['full_name']+' household','nigeria-lab','2026-10-03','2026-10-03','nigeria-lab','ACTIVE',p['full_name']+' household',rid,p['full_name'],2,2,'NGA',p['geo_pcode']]
   query('register',f"INSERT INTO g2p_register_households({','.join(fields)}) VALUES({','.join(q(v) for v in vals)}) ON CONFLICT(internal_record_id) DO NOTHING;")
 query('master_data','\n'.join(sql))
-for path in ['/opt/openg2p-lab/nigeria-fixtures.json','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/nigeria-fixtures.json']:
+for path in ['/opt/openg2p-lab/nigeria-fixtures.json','/opt/nsipa-current/lab/nigeria-fixtures.json']:
  json.dump(fixture,open(path,'w'),indent=2)
 subprocess.run(['kubectl','delete','job','nigeria-identity-seed','nigeria-register-seed','-n','nigeria','--ignore-not-found'],check=True)
 job=json.loads(subprocess.check_output(['kubectl','get','job','commons-services-mock-identity-system-identity-seed','-n','nigeria','-o','json']))

@@ -1,5 +1,5 @@
 import pathlib,json
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/seed-platform-batch.py').read_text().split("query('register','BEGIN;")[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/seed-platform-batch.py').read_text().split("query('register','BEGIN;")[0])
 result={}
 for service,db in [('registry-odoo','socialregistrydb'),('portal-backend-odoo','portalpbmsdb')]:
  o=Odoo(service,db)

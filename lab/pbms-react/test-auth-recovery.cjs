@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
-const out='H:/Nigeria_Mosip/codex/output/auth-recovery-verification';fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/auth-recovery-verification';fs.mkdirSync(out,{recursive:true});
 const credentials=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true}),results=[];try{
 for(const host of ['g2p-register.wverve.in','register.nigeriag2p.com']){

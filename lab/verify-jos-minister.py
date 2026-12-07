@@ -1,6 +1,6 @@
 import sys,json
 from pathlib import Path
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 import registration_app as r
 import jos_connected as j
 from flask import g

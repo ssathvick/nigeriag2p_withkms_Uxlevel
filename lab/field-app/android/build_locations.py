@@ -1,5 +1,5 @@
 import json,base64,collections,pathlib
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android')
+root=pathlib.Path('/opt/nsipa-current/lab/field-app/android')
 flat=json.loads(base64.b64decode(json.load(open('/tmp/ng2p-api.json'))['content']))['data']
 wards=json.loads(base64.b64decode(json.load(open('/tmp/ng2p-wards-blob.json'))['content']))
 assert len(flat)==811 and len(wards)==8799

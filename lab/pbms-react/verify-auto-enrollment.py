@@ -1,6 +1,6 @@
 import json,pathlib,time,requests
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
-fixture=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/workflow-fixtures.json').read_text())[0]
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
+fixture=json.loads(pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/workflow-fixtures.json').read_text())[0]
 program=fixture['program_id'];keys=['auto_approve_enrolment','verifications_for_enrolment']
 prior=call('g2p.program.definition','read',[[program]],{'fields':keys})[0]
 try:
@@ -19,5 +19,5 @@ try:
     result={'automatic_enrollment':'passed','backend_policy':'existing action_open_summary_wizard','list_id':listing,'policy_restored':True}
 finally:
     call('g2p.program.definition','write',[[program],{k:prior[k] for k in keys}])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/auto-policy-results.json').write_text(json.dumps(result,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/auto-policy-results.json').write_text(json.dumps(result,indent=2))
 print(json.dumps(result))

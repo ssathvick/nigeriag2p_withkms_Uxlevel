@@ -15,4 +15,4 @@ script='from openg2p_g2p_bridge_example_bank_celery.tasks.process_payment import
 run=subprocess.run(['kubectl','-n','nigeria','exec','-i','deploy/openg2p-g2p-bridge-example-bank-celery','--','python','-'],input=script,text=True,capture_output=True,timeout=60)
 p=r.ROOT/'phase1-private-tests/bank-replay.log';p.write_text(run.stdout+run.stderr);p.chmod(0o600)
 after=snapshot();result={'scope':'Completed native local-bank batch replay against actual fictional ledger','status':'passed' if run.returncode==0 and before==after else 'failed','no_balance_ledger_or_batch_changes':before==after}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-bank-replay.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2));assert result['status']=='passed'
+Path('/opt/nsipa-current/lab/phase1-evidence/native-bank-replay.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2));assert result['status']=='passed'

@@ -1,5 +1,5 @@
 import pathlib,json,subprocess,yaml
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/update-public-database-urls.py').read().split('targets=')[0])
+exec(open('/opt/nsipa-current/lab/update-public-database-urls.py').read().split('targets=')[0])
 sql('commons-postgresql','iam',"""
 UPDATE staff_portal_applications SET active=false WHERE application_url IN ('https://g2p-keycloak.wverve.in','https://g2p-minio.wverve.in');
 UPDATE staff_portal_applications SET application_url='https://g2p-master-data-ui.wverve.in' WHERE application_url='https://g2p-master-data.wverve.in';

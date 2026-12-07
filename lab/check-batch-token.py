@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/seed-platform-batch.py').read().split('states=')[0])
+exec(open('/opt/nsipa-current/lab/seed-platform-batch.py').read().split('states=')[0])
 kc=svc('commons-keycloak')
 r=requests.post(kc+'/realms/master/protocol/openid-connect/token',data={'client_id':'admin-cli','grant_type':'password','username':'admin','password':password});r.raise_for_status()
 ks=requests.Session();ks.headers['Authorization']='Bearer '+r.json()['access_token']

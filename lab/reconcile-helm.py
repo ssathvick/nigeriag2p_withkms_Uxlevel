@@ -3,7 +3,7 @@
 import yaml,sys,subprocess,os
 sys.path.insert(0,os.path.dirname(__file__))
 # Invoke existing de-duplication renderer before preserving runtime repairs.
-render=subprocess.run(['python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/post-render.py'],input=sys.stdin.read(),text=True,capture_output=True,check=True).stdout
+render=subprocess.run(['python3','/opt/nsipa-current/lab/post-render.py'],input=sys.stdin.read(),text=True,capture_output=True,check=True).stdout
 docs=[d for d in yaml.safe_load_all(render) if d and d['kind']!='ServiceMonitor']
 for d in docs:
  if not d:continue

@@ -7,7 +7,7 @@ images=sorted({(s['image'],s.get('imageID','')) for p in pods for s in p.get('st
 env=os.environ|{'KUBECONFIG':'/etc/rancher/k3s/k3s.yaml'}
 releases=json.loads(subprocess.check_output(['helm','list','-n','nigeria','-o','json'],env=env))
 public={'recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'images':[{'image':a,'digest':b} for a,b in images],'helm_releases':releases,'source_commits':{}}
-folder=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+folder=pathlib.Path('/opt/nsipa-current/lab')
 for child in folder.iterdir():
  if (child/'.git').is_dir():
   public['source_commits'][child.name]=subprocess.check_output(['git','-c','safe.directory='+str(child),'-C',str(child),'rev-parse','HEAD'],text=True).strip()

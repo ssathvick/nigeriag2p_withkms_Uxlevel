@@ -10,7 +10,7 @@ for url in urls:
  r=subprocess.run(['curl','--silent','--show-error','--output','/dev/null','--write-out','%{http_code}','--max-time','20','--cacert',str(root/'tls/ca.crt'),'--resolve',host+':443:127.0.0.1',url],text=True,capture_output=True)
  checks.append({'type':'https','url':url,'status':r.stdout,'passed':r.returncode==0 and r.stdout in ['200','301','302','303','307','308']})
 report={'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checks':checks,'passed':all(c['passed'] for c in checks)}
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/health-report.json').write_text(json.dumps(report,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/health-report.json').write_text(json.dumps(report,indent=2))
 for c in checks:
  if not c['passed']:print('FAILED',c)
 print('Ready workloads:',sum(c['passed'] for c in checks if c['type']!='https'),'/',sum(c['type']!='https' for c in checks))

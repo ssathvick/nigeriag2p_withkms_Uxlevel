@@ -28,8 +28,8 @@ def main():
   if src.suffix in text_ext or src.name.startswith('Dockerfile'):
    try:
     text=data.decode('utf-8-sig');before=text
-    text=text.replace('/mnt/h/Nigeria_Mosip/codex/openg2p-lab',dest.as_posix())
-    text=text.replace('/mnt/h/Nigeria_Mosip/codex',(dest.parent/'source-output').as_posix())
+    text=text.replace('/opt/nsipa-current/lab',dest.as_posix())
+    text=text.replace('/opt/nsipa-current/source-output',(dest.parent/'source-output').as_posix())
     for old,new in sorted(hosts.items(),key=lambda x:len(x[0]),reverse=True):text=text.replace(old,new)
     if before!=text:data=text.encode();changed+=1
    except UnicodeError:pass

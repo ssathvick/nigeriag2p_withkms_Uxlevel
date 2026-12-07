@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,datetime,subprocess
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration');backup=root/'geography-backups'/('map-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(mode=0o700)
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration');backup=root/'geography-backups'/('map-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(mode=0o700)
 shutil.copy2(root/'templates/geography.html',backup/'geography.html')
 shutil.copy2(root/'nigeria_geography.py',backup/'nigeria_geography.py')
 shutil.copy2(src/'nigeria_geography.py',root/'nigeria_geography.py')

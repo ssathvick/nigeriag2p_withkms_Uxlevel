@@ -4,7 +4,7 @@ from pathlib import Path
 import yaml
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-base=Path('/mnt/h/Nigeria_Mosip/codex');target=base/'outputs/phase1_client_review/NigeriaG2P_Phase1_Sandbox_UAT_Pack.zip'
+base=Path('/opt/nsipa-current/source-output');target=base/'outputs/phase1_client_review/NigeriaG2P_Phase1_Sandbox_UAT_Pack.zip'
 secrets=set()
 def walk(value,key=''):
  if isinstance(value,dict):

@@ -12,7 +12,7 @@ const assert=require('node:assert/strict');
   await page.goto('https://pbms.nigeriag2p.com/');
   await page.getByRole('heading',{name:'Sign in to PBMS'}).waitFor();
   await page.screenshot({path:'evidence/login.png',fullPage:true});
-  const raw=execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/verify-api.py','--browser-session'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+  const raw=execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/opt/nsipa-current/lab/pbms-react/verify-api.py','--browser-session'],{encoding:'utf8',stdio:['ignore','pipe','pipe']});
   await context.addCookies(JSON.parse(raw));
   await page.reload();
   await page.getByRole('heading',{name:'Programmes',exact:true}).waitFor();

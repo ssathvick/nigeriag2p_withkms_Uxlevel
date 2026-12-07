@@ -2,7 +2,7 @@ import json,subprocess,sys
 from pathlib import Path
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-evidence=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence');sid=json.loads((evidence/'native-statement-upload.json').read_text())['statement_id']
+evidence=Path('/opt/nsipa-current/lab/phase1-evidence');sid=json.loads((evidence/'native-statement-upload.json').read_text())['statement_id']
 with r.pg('bridge_db') as c:
  with c.cursor() as cur:
   cur.execute('SELECT statement_process_status FROM account_statements WHERE statement_id=%s',(sid,));status=cur.fetchone()[0]

@@ -15,7 +15,7 @@ This setup starts when Ubuntu/WSL starts, rather than at Windows sign-in.
 
 AVAILABILITY
 Keep the PC powered on, awake, connected to the internet, and the lab running.
-Closing ChatGPT/Codex or a browser does not stop the services.
+Closing the browser does not stop the services.
 Shutdown, sleep, internet loss or WSL shutdown makes the sandbox unavailable.
 Stop-Lab.ps1 stops WSL and therefore stops both local and public services.
 

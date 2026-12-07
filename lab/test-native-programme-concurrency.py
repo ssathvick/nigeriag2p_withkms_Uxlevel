@@ -10,4 +10,4 @@ def read(pid):
  return {'programme_id':pid,'active':row['program_status']=='ACTIVE','seconds':round(time.perf_counter()-start,3)}
 with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:results=list(pool.map(read,ids))
 report={'scope':'Six concurrent native PBMS programme read requests','checked_at_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'requests':results,'status':'passed' if all(x['active'] for x in results) else 'failed','limitation':'Full concurrent eligibility enrolment conditionality and disbursement workflows remain to be load tested.'}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-programme-concurrency.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+Path('/opt/nsipa-current/lab/phase1-evidence/native-programme-concurrency.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

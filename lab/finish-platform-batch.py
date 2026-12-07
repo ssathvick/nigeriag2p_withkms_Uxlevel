@@ -1,5 +1,5 @@
 """Resume API fixtures after Odoo/registry stages have completed."""
-path='/mnt/h/Nigeria_Mosip/codex/openg2p-lab/seed-platform-batch.py'
+path='/opt/nsipa-current/lab/seed-platform-batch.py'
 source=open(path).read()
 exec(source.split("query('register','BEGIN;")[0])
 programmes=[('HOUSEHOLD','Household Cash Support',25000,'ACTIVE'),('FARM','Smallholder Farming Grant',40000,'ACTIVE'),('SCHOOL','School Materials Support',15000,'ACTIVE'),('LIVELIHOOD','Livelihood Starter Grant',50000,'PAUSED'),('RELIEF','Emergency Relief Assistance',30000,'CLOSED')]

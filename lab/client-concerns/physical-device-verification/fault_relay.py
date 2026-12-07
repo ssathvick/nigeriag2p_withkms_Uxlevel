@@ -1,7 +1,7 @@
 import sys,json,time,socket,http.client,threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 ROOT=Path('/opt/openg2p-lab/phone-fault-test')
 cfg=json.loads((ROOT/'private.json').read_text())

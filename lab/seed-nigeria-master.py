@@ -12,7 +12,7 @@ for i,(first,last) in enumerate([('Fatima','Abubakar'),('Musa','Ibrahim'),('Amin
     people.append({'individual_id':f'NG-LAB-{i+1:04d}','given_name':first,'fathers_name':last,'full_name':first+' '+last,'gender':'FEMALE' if i%2==0 else 'MALE','household_id':f'NG-LAB-HH-{i//2+1:03d}','national_id':f'NG-LAB-ID-{i+1:04d}','country':'NGA','geo_pcode':codes['Kano']+'01' if i<6 else codes['Lagos']+'01','birth_year':1980+i,'version':'nigeria-ux-lab-1'})
 fixture={'manifest':{'country':'NGA','synthetic':True,'note':'UX lab fixtures. People and identifiers are invented. Geographic codes are local lab identifiers, not official Nigerian P-codes. LGA coverage is a demonstration subset; no boundary geometry supplied.'},'levels':levels,'values':values,'people':people}
 pathlib.Path('/opt/openg2p-lab/nigeria-fixtures.json').write_text(json.dumps(fixture,indent=2))
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/nigeria-fixtures.json').write_text(json.dumps(fixture,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/nigeria-fixtures.json').write_text(json.dumps(fixture,indent=2))
 script='fixture='+repr(fixture)+'''\nimport asyncio,asyncpg,os
 async def main():
  p='MASTER_DATA_API_DB_'

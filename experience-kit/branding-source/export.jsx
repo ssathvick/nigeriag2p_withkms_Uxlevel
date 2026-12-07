@@ -1,5 +1,5 @@
 (function(){
-var root='H:/Nigeria_Mosip/codex/NSIPA-Identity/';
+var root=File($.fileName).parent.fsName+'/';
 var names=['NSIPA-primary','NSIPA-stacked','NSIPA-monochrome','NSIPA-reversed','NSIPA-symbol','NSIPA-presentation'];
 var report=[];
 for(var n=0;n<names.length;n++){

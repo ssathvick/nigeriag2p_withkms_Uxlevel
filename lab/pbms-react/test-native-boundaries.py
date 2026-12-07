@@ -1,7 +1,7 @@
 """Additional boundary checks on actual persisted approval-flow records."""
 import pathlib,json,datetime,xmlrpc.client,secrets,base64
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
-fixtures=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/native-approval-results.json').read_text())
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
+fixtures=json.loads(pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/native-approval-results.json').read_text())
 p=fixtures['program_id'];dl=fixtures['disbursement_list_id'];checks=[]
 def denied(fn,name):
  try:fn()
@@ -35,4 +35,4 @@ denied(lambda:call('g2p.program.benefit.codes','write',[[benefit['id']],{'max_qu
 denied(lambda:call('g2p.benefit.codes','write',[[benefit['benefit_code_id'][0]],{'measurement_unit':'USD'}]),'mapped cash currency cannot change after list creation')
 call('g2p.program.definition','write',[[p],{'program_status':'PAUSED'}])
 for bid in programs:call('g2p.program.definition','write',[[bid],{'program_status':'PAUSED'}])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/native-boundary-results.json').write_text(json.dumps({'status':'passed','checks':checks},indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/native-boundary-results.json').write_text(json.dumps({'status':'passed','checks':checks},indent=2))

@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/test-pbms-enrollment.py').read().split('program=')[0])
+exec(open('/opt/nsipa-current/lab/test-pbms-enrollment.py').read().split('program=')[0])
 program=call('g2p.program.definition','search',[[['program_mnemonic','=','NG_LAB_FARMER']]])[0]
 enrol=call('g2p.beneficiary.list','search',[[['mnemonic','=','NG_LAB_ELIGIBILITY_TEST']]])[0]
 assert call('g2p.beneficiary.list','read',[[enrol]],{'fields':['eligibility_process_status']})[0]['eligibility_process_status']=='complete'

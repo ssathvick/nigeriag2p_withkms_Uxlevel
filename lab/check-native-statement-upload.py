@@ -10,4 +10,4 @@ response=requests.post(r.svc('bridge-api')+'/upload_mt940',files={'statement_fil
 data=response.json() if response.headers.get('Content-Type','').startswith('application/json') else {}
 header=data.get('response_header',{})
 result={'http_status':response.status_code,'response_status':header.get('response_status'),'error_code':header.get('response_error_code'),'statement_id':data.get('response_body',{}).get('response_payload',{}).get('statement_id') if data.get('response_body',{}).get('response_payload') else None}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-statement-upload.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+Path('/opt/nsipa-current/lab/phase1-evidence/native-statement-upload.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

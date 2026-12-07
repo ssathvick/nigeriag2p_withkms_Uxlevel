@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,datetime,json
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab')
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab')
 backup=root/'registration/analytics-backups'/('navigation-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir(mode=0o700)
 targets=[(src/'persona-ui/dist/site.js',root/'branding/site.js'),(src/'persona-ui/dist/site-shell.js',root/'branding/site-shell.js'),(src/'persona-ui/dist/workspace.js',root/'registration/static/workspace.js')]
 manifest=[]

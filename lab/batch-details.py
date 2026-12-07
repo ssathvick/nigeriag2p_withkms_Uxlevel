@@ -1,5 +1,5 @@
 import pathlib,json,sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 d=json.loads(pathlib.Path('/opt/openg2p-lab/batch-models.json').read_text())
 for db,models in [('pbmsdb',['g2p.program.definition','g2p.enrollment.cycle','g2p.farmer.registry']),('portalpbmsdb',['g2p.program.membership','g2p.program'])]:
  for model in models:

@@ -1,6 +1,6 @@
 import json,pathlib
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/verify-api.py').read_text().split('checks=[]')[0])
-fixtures=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/workflow-fixtures.json').read_text())
+exec(pathlib.Path('/opt/nsipa-current/lab/pbms-react/verify-api.py').read_text().split('checks=[]')[0])
+fixtures=json.loads(pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/workflow-fixtures.json').read_text())
 for fixture in fixtures:
     if 'disbursement_list_id' not in fixture:continue
     id=fixture['disbursement_list_id'];headers={'Origin':BASE}

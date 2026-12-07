@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime, shutil, subprocess, json
 
-source = Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/dist')
+source = Path('/opt/nsipa-current/lab/pbms-react/dist')
 root = Path('/opt/openg2p-lab/pbms-react')
 stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
 release = root / 'releases' / stamp

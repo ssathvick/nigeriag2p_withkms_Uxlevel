@@ -4,7 +4,7 @@ const fs=require('fs');
 const assert=require('assert/strict');
 const creds=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','cat','/opt/openg2p-lab/registration/mbr-demo-credentials.json'],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
 const base='https://g2p.wverve.in/registration/mbr';
-const out='H:/Nigeria_Mosip/codex/output/mbr-verification';fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/mbr-verification';fs.mkdirSync(out,{recursive:true});
 const ids=[];let nativeId=null,checks=0;
 async function main(){
  const browser=await chromium.launch({channel:'msedge',headless:true});

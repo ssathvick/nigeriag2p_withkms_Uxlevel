@@ -1,5 +1,5 @@
 import pathlib,json
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 for m in ['g2p.household.registry','g2p.farmer.registry','res.groups','g2p.benefit.codes']:
  meta=call(m,'fields_get',[],{'attributes':['string','type','selection']})
  print(m,json.dumps(meta if m!='res.groups' else {k:v for k,v in meta.items() if k in ['name','users','category_id']}))

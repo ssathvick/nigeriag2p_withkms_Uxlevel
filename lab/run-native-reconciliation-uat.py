@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-output=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-reconciliation-uat.json')
+output=Path('/opt/nsipa-current/lab/phase1-evidence/native-reconciliation-uat.json')
 response=requests.post(r.svc('openg2p-g2p-bridge-example-bank-api')+'/generate_account_statement',json={'program_account_number':'PHASE1-DEMO-TREASURY'},timeout=10);response.raise_for_status()
 report={'scope':'Six existing fictional payments in local native Example Bank','statement_requested':response.json().get('status'),'started_at_utc':dt.datetime.now(dt.timezone.utc).isoformat()}
 for _ in range(24):

@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 print(query('postgres',"SELECT datname FROM pg_database WHERE datistemplate=false;"))
 for db in ['iam','iamdb','staff_iam']:

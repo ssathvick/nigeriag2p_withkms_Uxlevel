@@ -12,7 +12,7 @@ if [ ! -f "$LAB/tls/ca.key" ]; then
 fi
 cp "$LAB/tls/ca.crt" /usr/local/share/ca-certificates/openg2p-lab.crt
 update-ca-certificates > /tmp/openg2p-ca.log
-cp "$LAB/tls/ca.crt" /mnt/h/Nigeria_Mosip/codex/openg2p-lab/openg2p-lab-ca.crt
+cp "$LAB/tls/ca.crt" /opt/nsipa-current/lab/openg2p-lab-ca.crt
 cat > /etc/nginx/sites-available/openg2p-lab <<'NGINX'
 server {
     listen 443 ssl;

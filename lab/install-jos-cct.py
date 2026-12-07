@@ -1,7 +1,7 @@
 """Publish isolated synthetic pilot and its service link, with rollback."""
 from pathlib import Path
 import datetime,hashlib,json,shutil,subprocess,requests,time,re
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');base=Path('/opt/openg2p-lab')
+src=Path('/opt/nsipa-current/lab');base=Path('/opt/openg2p-lab')
 backup=base/'registration/jos-cct-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 version=hashlib.sha256((src/'persona-ui/dist/jos-cct.js').read_bytes()+(src/'persona-ui/dist/jos-cct.css').read_bytes()).hexdigest()[:12]
 manifest=[]

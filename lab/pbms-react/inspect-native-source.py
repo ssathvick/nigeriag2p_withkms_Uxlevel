@@ -1,5 +1,5 @@
 import subprocess,pathlib,json
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/backend-reference');root.mkdir(exist_ok=True)
+root=pathlib.Path('/opt/nsipa-current/lab/pbms-react/backend-reference');root.mkdir(exist_ok=True)
 def run(args):return subprocess.check_output(['kubectl','-n','nigeria','exec','deploy/pbms-odoo','--']+args,text=True)
 files=run(['find','/opt/odoo/extraaddons/openg2p-pbms','-type','f']).splitlines()
 for p in files:

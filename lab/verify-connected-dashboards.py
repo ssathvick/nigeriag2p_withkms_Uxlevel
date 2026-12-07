@@ -30,7 +30,7 @@ with r.app.test_request_context('/registration/api/analytics'):
  data=r.app.view_functions['analytics.api']()
  assert len(data['sources'])==15
  assert all(not s['stale'] and not s['error'] for s in data['sources'])
- catalogue=json.loads(Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/sitewide-ui/modules.json').read_text())
+ catalogue=json.loads(Path('/opt/nsipa-current/lab/sitewide-ui/modules.json').read_text())
  assert {m['id'] for m in catalogue} <= set(data['allowed_services'])
  assert all(data['demo'][s]['record_count']==36 for s in ['odk','consent-manager'])
  assert len({x['record_id'] for d in data['demo'].values() for x in d['records']})==72

@@ -25,5 +25,5 @@ for asset in ['iqs-brand.js','iqs-brand.css','iqs-logo.png']:
  assert p.stdout==(root/'branding'/asset).read_bytes(),asset+' content mismatch'
  checks.append({'asset':asset,'content_verified':True})
 assert all(c.get('theme_injected',True) for c in checks)
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/branding/verification.json').write_text(json.dumps(checks,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/branding/verification.json').write_text(json.dumps(checks,indent=2))
 print('12 UI responses and 3 branding assets verified with TLS certificate validation.')

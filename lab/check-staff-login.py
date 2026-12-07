@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-keycloak-brand.py').read().split('for c in')[0])
+exec(open('/opt/nsipa-current/lab/inspect-keycloak-brand.py').read().split('for c in')[0])
 realm=url+'/admin/realms/staff'
 users=s.get(realm+'/users',params={'username':'admin','exact':'true'}).json()
 for user in users:

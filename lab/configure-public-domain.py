@@ -54,7 +54,7 @@ lines=[l for l in core['data'].get('NodeHosts','').splitlines() if DOMAIN not in
 lines.extend(ip+' '+h for h in sorted(hosts))
 patch('cm','coredns',{'data':{'NodeHosts':'\n'.join(lines)+'\n'}},'kube-system')
 # Keep the boot-time IP repair compatible with the added public aliases.
-repair=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/repair-local-network.py')
+repair=pathlib.Path('/opt/nsipa-current/lab/repair-local-network.py')
 text=repair.read_text()
 text=text.replace("if name=='commons-services-pm-staff-portal-api': spec['hosts']=['partner-management-api.openg2p.localhost']", "if name=='commons-services-pm-staff-portal-api': spec['hosts']=list(dict.fromkeys(spec['hosts']+['partner-management-api.openg2p.localhost']))")
 text=text.replace("if name=='bridge-bene-portal-api': spec['hosts']=['bridge-beneficiary-api.openg2p.localhost']", "if name=='bridge-bene-portal-api': spec['hosts']=list(dict.fromkeys(spec['hosts']+['bridge-beneficiary-api.openg2p.localhost']))")

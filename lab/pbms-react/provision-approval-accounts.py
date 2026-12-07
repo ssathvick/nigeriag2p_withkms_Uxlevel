@@ -1,6 +1,6 @@
 """Provision actual staff accounts for the isolated NSIPA presentation programme."""
 import pathlib,json,secrets,os
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 private=pathlib.Path('/opt/openg2p-lab/pbms-react/nsipa-presentation-credentials.json')
 creds=json.loads(private.read_text()) if private.exists() else {}
 base=call('ir.model.data','search_read',[[['module','=','base'],['name','=','group_user']]],{'fields':['res_id']})[0]['res_id']

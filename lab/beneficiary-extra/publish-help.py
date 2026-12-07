@@ -1,6 +1,6 @@
 import json,sqlite3,datetime,shutil
 from pathlib import Path
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration');now=datetime.datetime.now().isoformat()
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration');now=datetime.datetime.now().isoformat()
 guides={
 'Payment account details':{
  'purpose':'View and manage the payment-account mapping for your approved NSIPA household using the existing account service. Linking an account does not approve benefits or initiate payment.',

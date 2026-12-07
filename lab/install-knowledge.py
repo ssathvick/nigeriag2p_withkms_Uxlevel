@@ -1,6 +1,6 @@
 from pathlib import Path
 import sqlite3,shutil,datetime,subprocess,json
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration');brand=root.parent/'branding';snippet=Path('/etc/nginx/snippets/iqs-brand.conf');backup=root/'knowledge-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration');brand=root.parent/'branding';snippet=Path('/etc/nginx/snippets/iqs-brand.conf');backup=root/'knowledge-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 targets=[(src/'local_ai.py',root/'local_ai.py'),(src/'ai/local-ai.js',root/'static/local-ai.js'),(src/'registration_app.py',root/'registration_app.py'),(src/'knowledge_management.py',root/'knowledge_management.py'),(src/'knowledge-seed.json',root/'knowledge-seed.json'),(src/'knowledge/help.js',brand/'knowledge-help.js'),(src/'knowledge/context.js',brand/'knowledge-context.js'),(src/'persona-ui/dist/workspace.js',root/'static/workspace.js'),(src/'knowledge/help.css',brand/'knowledge-help.css')]+[(src/'registration-ui'/name,root/'templates'/name) for name in ['local-ai.html','knowledge-library.html','knowledge-admin.html','knowledge-editor.html','knowledge-revision.html','profile.html','review.html','staff.html','geography.html','home.html']]
 manifest=[]
 for i,(source,target) in enumerate(targets):

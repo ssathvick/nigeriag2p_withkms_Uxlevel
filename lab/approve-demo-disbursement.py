@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/test-pbms-enrollment.py').read().split('program=')[0])
+exec(open('/opt/nsipa-current/lab/test-pbms-enrollment.py').read().split('program=')[0])
 listing=call('g2p.beneficiary.list','search',[[['mnemonic','=','NG_LAB_ENTITLEMENT_TEST']]])[0]
 row=call('g2p.beneficiary.list','read',[[listing]],{'fields':['eligibility_process_status','entitlement_process_status','number_of_registrants','number_of_entitlements_processed']})[0]
 print('Demo calculation:',row)

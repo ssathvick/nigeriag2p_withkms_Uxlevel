@@ -13,4 +13,4 @@ with r.pg('example_bank_db','example-bank-postgresql') as c:
  with c.cursor() as cur:
   cur.execute("SELECT account_statement_generation_status,COUNT(*) FROM account_statements WHERE account_number='PHASE1-DEMO-TREASURY' GROUP BY account_statement_generation_status");states=dict(cur.fetchall())
 report={'scope':'Native retries for retained fictional treasury statement backlog only','states':states,'status':'passed' if not states.get('PENDING') and not states.get('FAILED') else 'failed','note':'Empty ledger requests are NOT_APPLICABLE, not successful statement tests.'}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-statement-backlog.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2));assert report['status']=='passed'
+Path('/opt/nsipa-current/lab/phase1-evidence/native-statement-backlog.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2));assert report['status']=='passed'

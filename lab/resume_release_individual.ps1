@@ -1,5 +1,5 @@
 $source=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'run_release_workflows.ps1'))
-Invoke-Expression $source.Substring(0,$source.IndexOf("foreach(`$kind")).Replace('$PSScriptRoot',"'H:/Nigeria_Mosip/codex/openg2p-lab'")
+Invoke-Expression $source.Substring(0,$source.IndexOf("foreach(`$kind")).Replace('$PSScriptRoot',"'C:/nsipa-current/lab'")
 $kind='individual'
 Check returned $kind returned
 Check correction2 $kind returned; Ui correct $kind; Check resubmitted $kind returned

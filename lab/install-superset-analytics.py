@@ -1,7 +1,7 @@
 """Transfer connection privately, configure Superset, always remove its temporary file."""
 import subprocess
 from pathlib import Path
-root=Path('/opt/openg2p-lab/registration');src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+root=Path('/opt/openg2p-lab/registration');src=Path('/opt/nsipa-current/lab')
 command=['kubectl','-n','nigeria','exec','-i','deploy/commons-services-superset','-c','superset','--']
 try:
  subprocess.run(command+['sh','-c','umask 077; cat > /tmp/iqs-analytics-connection.json'],input=(root/'analytics-connections.json').read_bytes(),check=True)

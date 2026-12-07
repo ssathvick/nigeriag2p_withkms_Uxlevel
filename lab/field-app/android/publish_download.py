@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,requests
-base=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android')
+base=Path('/opt/nsipa-current/lab/field-app/android')
 for home in ['public-home','home']:
  target=Path('/opt/openg2p-lab')/home/'field-preview'/'android'
  target.mkdir(parents=True,exist_ok=True)

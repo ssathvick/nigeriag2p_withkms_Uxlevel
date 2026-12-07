@@ -1,5 +1,5 @@
 import sys,json,subprocess,base64
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 mapping=[('awe_user','awe-db-user','awe-db-user-password'),('consent_manager_user','consent-manager-db','consent-manager-db-user'),('superset','superset-db-user','superset-db-user-password')]
 deployments=json.loads(subprocess.check_output(['kubectl','-n','nigeria','get','deploy','-o','json']))['items']
 for d in deployments:

@@ -1,7 +1,7 @@
 import json,sys,subprocess,re
 from pathlib import Path
 import requests
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 w=Path(__file__).parent;r=Path('/opt/openg2p-lab/phone-fault-test')
 (w/'fault-events.jsonl').write_bytes((r/'events.jsonl').read_bytes())
 token=query('odkdb', '''select s.token from sessions s join actors a on a.id=s."actorId" where a."displayName"='OnePlus sample-only upload' and a."deletedAt" is null order by s."createdAt" desc limit 1;''').strip()

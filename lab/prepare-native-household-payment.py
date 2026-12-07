@@ -18,7 +18,7 @@ if existing:listing=existing[0]
 else:listing=pb.call('g2p.beneficiary.list','create',[{'mnemonic':list_name,'disbursement_cycle_id':cycle,'iqs_household_ref':profile['household_ref'],'brief':'One previously enrolled fictional household. Local Example Bank only. No government policy or real payment.','eligibility_process_status':'pending'}])
 fields=['eligibility_process_status','entitlement_process_status','number_of_registrants','number_of_entitlements_processed','eligibility_latest_error_code']
 report={'scope':'Existing approved and enrolled synthetic household; native PBMS calculation','household_reference':profile['household_ref'],'program_id':program['id'],'benefit_code_id':program['benefit_id'],'cycle_id':cycle,'listing_id':listing}
-path=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-household-payment.json')
+path=Path('/opt/nsipa-current/lab/phase1-evidence/native-household-payment.json')
 for _ in range(24):
  row=pb.call('g2p.beneficiary.list','read',[[listing]],{'fields':fields})[0]
  report['calculation']={k:row[k] for k in fields};path.write_text(json.dumps(report,indent=2))

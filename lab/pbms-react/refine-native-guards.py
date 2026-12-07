@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/nsipa_approval/models.py')
+p=Path('/opt/nsipa-current/lab/pbms-react/nsipa_approval/models.py')
 s=p.read_text()
 s=s.replace("            admin_program(p)\n            if not p.nsipa_setup_ready", "            admin_program(p)\n            self.env.cr.execute('SELECT id FROM g2p_program_definition WHERE id=%s FOR UPDATE',[p.id])\n            if not p.nsipa_setup_ready",1)
 s=s.replace("            admin_program(p)\n            e=self.env['g2p.enrollment.cycle']", "            admin_program(p)\n            self.env.cr.execute('SELECT id FROM g2p_program_definition WHERE id=%s FOR UPDATE',[p.id])\n            e=self.env['g2p.enrollment.cycle']")

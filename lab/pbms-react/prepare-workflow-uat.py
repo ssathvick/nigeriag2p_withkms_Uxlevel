@@ -1,6 +1,6 @@
 """Isolated one-beneficiary fixtures; existing local Example Bank only."""
 import datetime,json,pathlib,subprocess,time
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 # Assert payment connectors cannot reach a live rail before creating test fixtures.
 code="""
 from urllib.parse import urlparse
@@ -41,5 +41,5 @@ for index,host in enumerate(['pbms.nigeriag2p.com','g2p-pbms.wverve.in']):
     cycle=call('g2p.enrollment.cycle','create',[{'program_id':program,'cycle_number':1,'enrollment_start_date':str(today),'enrollment_end_date':str(end),'disbursement_start_date':str(today),'disbursement_end_date':str(end)}])
     listing=call('g2p.beneficiary.list','create',[{'enrollment_cycle_id':cycle,'mnemonic':tag+'_ENROLL','brief':'React UAT enrollment; synthetic single-beneficiary fixture.'}])
     out.append({'host':host,'tag':tag,'program_id':program,'enrollment_cycle_id':cycle,'enrollment_list_id':listing,'expected_beneficiaries':1,'expected_quantity':1,'benefit_id':benefit})
-path=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/workflow-fixtures.json');path.write_text(json.dumps(out,indent=2))
+path=pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/workflow-fixtures.json');path.write_text(json.dumps(out,indent=2))
 print('Created two isolated fixture sets:',json.dumps(out),flush=True)

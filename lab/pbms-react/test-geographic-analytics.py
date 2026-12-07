@@ -1,6 +1,6 @@
 import os
 import pathlib,json,xmlrpc.client,hashlib
-r=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react');exec((r.parent/'inspect-pbms-react.py').read_text().split('models =')[0])
+r=pathlib.Path('/opt/nsipa-current/lab/pbms-react');exec((r.parent/'inspect-pbms-react.py').read_text().split('models =')[0])
 checks=[]
 def ok(s):checks.append(s);print('PASS',s,flush=True)
 options=call('g2p.program.definition','nsipa_analytics_options',[]);assert options

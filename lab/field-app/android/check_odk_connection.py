@@ -1,5 +1,5 @@
 import sys,requests
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 q='''select s.token from sessions s join actors a on a.id=s."actorId" join field_keys f on f."actorId"=a.id where a."displayName"='OnePlus sample-only upload' and a."deletedAt" is null and f."projectId"=1 order by s."createdAt" desc limit 1;'''
 token=query('odkdb',q).strip(); assert token and '\n' not in token

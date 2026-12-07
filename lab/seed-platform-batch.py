@@ -1,8 +1,8 @@
 """Add deterministic synthetic fixtures without deleting or overwriting existing records."""
 import pathlib,sys,json,subprocess,uuid,csv,xmlrpc.client,yaml,requests,datetime,time
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
-root=pathlib.Path('/opt/openg2p-lab');workspace=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+root=pathlib.Path('/opt/openg2p-lab');workspace=pathlib.Path('/opt/nsipa-current/lab')
 tag='IQS-SYN-20261003'; password=yaml.safe_load((root/'credentials.yaml').read_text())['admin_password']
 report={};now='2026-10-03 09:00:00'
 def sid(value):return str(uuid.uuid5(uuid.NAMESPACE_URL,tag+'/'+value))

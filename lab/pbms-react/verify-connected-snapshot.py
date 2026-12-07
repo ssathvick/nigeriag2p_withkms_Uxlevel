@@ -1,5 +1,5 @@
 import os,pathlib,json,subprocess
-r=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react');f=json.loads((r/'evidence/connected-payments/fixture.json').read_text())
+r=pathlib.Path('/opt/nsipa-current/lab/pbms-react');f=json.loads((r/'evidence/connected-payments/fixture.json').read_text())
 code='''import logging,json
 from openg2p_bg_task_celery_workers.app import Initializer
 Initializer()

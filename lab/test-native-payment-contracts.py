@@ -29,4 +29,4 @@ run=subprocess.run(['kubectl','-n','nigeria','exec','-i','deploy/openg2p-g2p-bri
 log=r.ROOT/'phase1-private-tests/native-payment-contracts.log';log.write_text(run.stdout+run.stderr);log.chmod(0o600);assert run.returncode==0
 result=json.loads(next(x.split('PHASE1_RESULT:',1)[1] for x in run.stdout.splitlines() if x.startswith('PHASE1_RESULT:')))
 report={'scope':'Installed native bank model validation of 1M instructions; no dispatch or settlement','validation':result,'native_api_negative_checks':negative,'status':'passed_contract_validation_only','million_native_settlement_batch':'Not run','limitations':['No funds blocked, ledger records created or payments issued','Does not establish 1M end-to-end batch throughput, routing success or reconciliation targets']}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-payment-contract-capacity.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+Path('/opt/nsipa-current/lab/phase1-evidence/native-payment-contract-capacity.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

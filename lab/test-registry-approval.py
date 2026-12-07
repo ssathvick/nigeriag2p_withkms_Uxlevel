@@ -1,5 +1,5 @@
 import subprocess,requests,pathlib,yaml,json,sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 ip=lambda s:subprocess.check_output(['kubectl','get','svc',s,'-n','nigeria','-o','jsonpath={.spec.clusterIP}'],text=True).strip()
 password=yaml.safe_load(pathlib.Path('/opt/openg2p-lab/credentials.yaml').read_text())['admin_password']
 kc='http://'+ip('commons-keycloak')

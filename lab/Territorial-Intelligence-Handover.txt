@@ -46,7 +46,7 @@ territory-data/build-manifest.json: source SHA-256 fingerprints and coverage che
 collect-territory-sources.py, inspect-territory-layers.py, download-territory-layers.py: source acquisition. Existing raw downloads are cached; review new publisher versions and licences before replacing.
 
 Build and deploy (WSL Ubuntu-22.04)
-cd /mnt/h/Nigeria_Mosip/codex/openg2p-lab
+cd /opt/nsipa-current/lab
 /opt/openg2p-lab/registration-venv/bin/python build-territory-data.py
 /opt/openg2p-lab/registration-venv/bin/python test-territory-data.py
 From Windows persona-ui directory: node build.cjs

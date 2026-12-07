@@ -1,5 +1,5 @@
 from pathlib import Path
-root=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react')
+root=Path('/opt/nsipa-current/lab/pbms-react')
 p=root/'update-native-approval.py';s=p.read_text();s=s.replace('import pathlib,json,subprocess,time,hashlib','import pathlib,json,subprocess,time,hashlib,socket\nsocket.setdefaulttimeout(15)');s=s.replace("exec((root/'register-native-approval.py').read_text())","exec((root/'register-native-approval.py').read_text().split(\"call('ir.module.module','update_list',[])\",1)[1].join([\"call('ir.module.module','update_list',[])\",'']))")
 # Keep the established authenticated connection after readiness succeeds.
 s=s.replace("exec((root/'register-native-approval.py').read_text().split(\"call('ir.module.module','update_list',[])\",1)[1].join([\"call('ir.module.module','update_list',[])\",'']))", "code=(root/'register-native-approval.py').read_text()\nexec(code[code.index(\"call('ir.module.module','update_list',[])\"):])")

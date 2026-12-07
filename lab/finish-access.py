@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/repair-keycloak.py').read())
+exec(open('/opt/nsipa-current/lab/repair-keycloak.py').read())
 users=session.get(realm+'/users',params={'username':'admin','exact':'true'}).json()
 for user in users:
  user['requiredActions']=[];user['emailVerified']=True

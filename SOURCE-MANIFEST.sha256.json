@@ -17,7 +17,7 @@
   },
   {
     "path": "lab/Backup-Lab.ps1",
-    "sha256": "36304a90d28690c00398fbd8ec67356795f2469f0002681b3223413ec9bf8c5a"
+    "sha256": "d3dc3ddfb4447edb4c652c593d6bf1928f2edd5ee861e1cccaaa190c7a4730f8"
   },
   {
     "path": "lab/Persona-Workspace-Client-Guide.txt",
@@ -25,15 +25,15 @@
   },
   {
     "path": "lab/Public-Sandbox-Operations.txt",
-    "sha256": "fda555517c114e6b9c1cd401d94a4523714c99ad13e1046fdc1ec9f6059d94dd"
+    "sha256": "032d2abd4ba75b135950ebeabb2e574d41273229b43b9c8ae7e6676a5676d896"
   },
   {
     "path": "lab/README.md",
-    "sha256": "796cfc9e91f3ecac1e2320b74e7e1087a34d5e5dd1b74802ae94e8b2bb1fc44b"
+    "sha256": "2725d0c38e276be86e3458ad3a6575f0b4ef3f9af31a0a5ff221e890ade96214"
   },
   {
     "path": "lab/Registration-Integration-Operations.txt",
-    "sha256": "ce8e55e2dd235fd6803beda9faa96d82e0f10851242c5d7bf7746a8cc105fa9e"
+    "sha256": "9fb46be0a8e227a12e4a24a8b5b29afdfa923c4592b484cb758f990a6db98bb8"
   },
   {
     "path": "lab/Start-IQS-Lab.bat",
@@ -77,7 +77,7 @@
   },
   {
     "path": "lab/approve-demo-disbursement.py",
-    "sha256": "26847986d08fbee01202d0b1f54e0dd068b42500a350124514a7e1f070bbaa32"
+    "sha256": "bd5822305f1a7cfd105e8dd53ee14ce49c82eec6af6f1c6cd20697e4c11f8257"
   },
   {
     "path": "lab/backup-lab.py",
@@ -85,15 +85,15 @@
   },
   {
     "path": "lab/batch-api-details.py",
-    "sha256": "c448fc2d5bb77afad6b609de3d98fc39ffeec6ffe59ce2952dcf05009b86e0ad"
+    "sha256": "fda99a1217aee6dba6127db313e840c8200f332e6787882f39a5497f857e97a6"
   },
   {
     "path": "lab/batch-details.py",
-    "sha256": "f9a651a0f88a6122bdba3461138f62cf5ce6e735c10baba799d1cc94854766b8"
+    "sha256": "9ca9d82d9d355cedf19b236baeb6ee740323adbd7033ab5f60e24b277f0601f5"
   },
   {
     "path": "lab/batch-schema-summary.py",
-    "sha256": "765f240445f9452ee67d72edb15c53d42727a4ad006b54c1b7eaee113bfe4f33"
+    "sha256": "76dd2a78aa4556950f9778d5867cad4975da4002bfd2ce55b8a5ec2244996dbd"
   },
   {
     "path": "lab/beneficiary-ui-source/README.md",
@@ -1305,7 +1305,7 @@
   },
   {
     "path": "lab/bootstrap-access.sh",
-    "sha256": "6cb314c677414ed73b97d187175f11859c9115175e4edacb6f99d07ec5e36106"
+    "sha256": "987f2dbd4570aac0a45c340d0d9371ac33eaa803679431dd5aa0937b98d54910"
   },
   {
     "path": "lab/bootstrap-odk-admin.py",
@@ -1325,7 +1325,7 @@
   },
   {
     "path": "lab/branding/README.md",
-    "sha256": "5af370284aee12c7d297afb63f98d9c2b5845f1f068b6eeb1ff1bb0a58dfcd39"
+    "sha256": "89347a6c2eee942bb3916423b497db0dff20ca48840d57bc75d454f628df6109"
   },
   {
     "path": "lab/branding/SOURCE.md",
@@ -1353,15 +1353,15 @@
   },
   {
     "path": "lab/check-batch-awe.py",
-    "sha256": "007c592f83a05fe7948b2e65a26ecee848d1486e51ad0df8a57b61b9d29e6b1f"
+    "sha256": "5cd635e510cbbd9b8c44094ea20b6a22110f4f34ddd6f11955a4eab0c0339c3f"
   },
   {
     "path": "lab/check-batch-token.py",
-    "sha256": "91120d1f484c40acdb5fb4bbd29e2b71764b437561e24790b7ba41b9e5bce79d"
+    "sha256": "8c88fc66b9562c15fc4de96270fee41f490f6098cf84354df35968ed2f822701"
   },
   {
     "path": "lab/check-demo-flows.py",
-    "sha256": "c97af80014ed96e914a6b19583006b1eb1f78c89267c92a6cc67a9a946b0dc4a"
+    "sha256": "6b0c53a166de69f75fa537e00e9928ca1df37d5e3291251b5149b6ff0c7537e8"
   },
   {
     "path": "lab/check-sitewide-responses.py",
@@ -1369,11 +1369,11 @@
   },
   {
     "path": "lab/check-staff-login.py",
-    "sha256": "fb8734a0f5b4b98b1733954d5de80b10888e49ef4b237cd6abf49bcd6f7b738b"
+    "sha256": "78cf953df65a4e8a67c43f0a5f931ecbf8005c087ca87e76420398c379fee0bb"
   },
   {
     "path": "lab/check-startup.py",
-    "sha256": "6898a7ce4aaa6af3d4389a06a1e234fbf93cc8c6dda6ada91079c979366e3ac8"
+    "sha256": "aab7edbd9639353c85c858237710a84eff46c726e66bfabf87537747f17afb62"
   },
   {
     "path": "lab/configure-lab.py",
@@ -1381,7 +1381,7 @@
   },
   {
     "path": "lab/configure-public-domain.py",
-    "sha256": "2c9ae032448120bcadd819c83565238dd8e3fa8c0dd9b8c1abae9ea8a8798f63"
+    "sha256": "65a4250c5fa226042d37bc8b7c29ecc38aa431def47f041508dcecced8179db7"
   },
   {
     "path": "lab/connect-pbms-bridge.py",
@@ -1397,19 +1397,19 @@
   },
   {
     "path": "lab/finalize-demo-state.py",
-    "sha256": "9b07d6599220d5672453f9717b9dae14bd0893450bab60f41f36faf595829a99"
+    "sha256": "b6f72a8fbfc391f168baed7f853f2bb71e5c898a6efdc5d1fe402c2e550de502"
   },
   {
     "path": "lab/finish-access.py",
-    "sha256": "c21635c29065ad25138ae5296037a2a7bb987d87d269bfbb47d33c1d19c6a22d"
+    "sha256": "56802fe84b9caba3bdf6880f22d714c64a74ec70ea1a92284fbed70187feec42"
   },
   {
     "path": "lab/finish-platform-batch.py",
-    "sha256": "7820a2b5e4429b2889dd38097b9180a5230e25a3ac829fc09ffb6b0ba9af63a1"
+    "sha256": "61a587c0f4424a4557fe70013536082360033e07b5b114dce71c14c08d8e4c27"
   },
   {
     "path": "lab/finish-public-access.py",
-    "sha256": "0361c738d9d8142cdeed8acd3f1e52d168f8795f18cc3bab3b0b6b2c8153e274"
+    "sha256": "6c0fdfdcd73193875f48d4a9d0160454725ec4e18ee885be7e36ebddd546a963"
   },
   {
     "path": "lab/finish-seeding.py",
@@ -1441,7 +1441,7 @@
   },
   {
     "path": "lab/inspect-batch-models.py",
-    "sha256": "9584115e192a705e2ca814c1f31c6e402eab4df921a3c8baf12deab91a7642ed"
+    "sha256": "c3d751e6682be167a6d794b94a27161f7a39906695bad639fcffb5ed81975acf"
   },
   {
     "path": "lab/inspect-branding.py",
@@ -1453,11 +1453,11 @@
   },
   {
     "path": "lab/inspect-crypto.py",
-    "sha256": "1ec7cc71e0c2cf571f61c57d7041c708a15ce8cb28f32ac951793cde62676850"
+    "sha256": "73ca0e1e065ff9dfa2f70571a5e4505b98ae937b2bafb6ba4a825ecf92485427"
   },
   {
     "path": "lab/inspect-final.py",
-    "sha256": "b11addef8bc2061147d7e5c6aba4b712bd077dfdab4e392658759bb256612ce9"
+    "sha256": "274c9aaa2a5aba2ba77e3162aba9fc2dd5d95e52b052b21af160ab59efe62f3c"
   },
   {
     "path": "lab/inspect-geography-quality.py",
@@ -1469,15 +1469,15 @@
   },
   {
     "path": "lab/inspect-iam-db.py",
-    "sha256": "9764d665bcf65837c6dc9c53c2024dcf3c63e2febb77403e1bf4a8bfece7f329"
+    "sha256": "7db81265a633a840b78fdd7ec563a4e31fef7e56d2f772dc75e186ce20b82403"
   },
   {
     "path": "lab/inspect-iam-roles.py",
-    "sha256": "8dad4532593816d56a1340ce5a7d51cf6f4030c2ddccc57c56028ba57f898057"
+    "sha256": "aaa02daa2c3ea811816afa791fe8674742e5323b0b4e9db956d75c8324c10bab"
   },
   {
     "path": "lab/inspect-keycloak-brand.py",
-    "sha256": "4e4ad2a80ca2e79a00579bcc47bb25ba8da9cf87dd9bee34a6ee109c9794a277"
+    "sha256": "f0c9f1838b8fb9f2ffb2907f3f731bd8acf6801848ca4da1dc5d4ac7a9b01311"
   },
   {
     "path": "lab/inspect-master-db.py",
@@ -1493,19 +1493,19 @@
   },
   {
     "path": "lab/inspect-partner-db.py",
-    "sha256": "108e536f12ede578fc99085d4b0efb4aa792e7eb44340971dc0a6b3c3eb3ed42"
+    "sha256": "71b4c1e1ab096865b03264c7395067c631ea9c4277c07b81661698c0c10ed621"
   },
   {
     "path": "lab/inspect-pbms-flow.py",
-    "sha256": "5c6c41d54d4209805d4bc907cbf16216007d9688be7eadf90ebfffa8fc974f1c"
+    "sha256": "f5f8521d98fe988164bd6c4da57a78790cb7f14e93aa1c74a1e957def63f6c8d"
   },
   {
     "path": "lab/inspect-portal-form.py",
-    "sha256": "7a69cb63acb82fd9a911d06fbb28d4893232cdcdfc4cd5211dfaf5cc6f7bf28b"
+    "sha256": "0a3ff36d541d556f6646d9393bbc947616c5ec6154df29c85d62738be9a502b0"
   },
   {
     "path": "lab/inspect-public-apps.py",
-    "sha256": "2aa76885079012c1a0f39076f84ef9ebdd0cda84454bb436251de9dd148f890e"
+    "sha256": "aaddd80ca027d1d5cdc3e8aac902d9dba642adc02fa6a1edf0371b01de82096c"
   },
   {
     "path": "lab/inspect-public-auth.py",
@@ -1517,11 +1517,11 @@
   },
   {
     "path": "lab/install-geography-map.py",
-    "sha256": "8075b5fd233c76a67feaad382d93690fb0f250f79955465a8b3f201df9202dde"
+    "sha256": "2a3298ef8f7d1f774e6897d6d9f1413755ee87cd90b0cb3cb6f5fd0c71a6b873"
   },
   {
     "path": "lab/install-geography.py",
-    "sha256": "d9c7d7ea717377c445aed2b504c8f52807059eeebcd7981abd1c42e317b3dd0d"
+    "sha256": "3ccfb91666313f60677e6d360c91ae567f82ca07200842cd5c1fefd81babeafe"
   },
   {
     "path": "lab/install-home.py",
@@ -1529,15 +1529,15 @@
   },
   {
     "path": "lab/install-household-adapter.py",
-    "sha256": "6a689b27bed312d68855b6062ce9ff9e71f59f83ab4c7ec7c63068599b1756c3"
+    "sha256": "78590def69a315077135e331cc91d0141f617a21cd99278c9fa8cf45e77ab580"
   },
   {
     "path": "lab/install-knowledge.py",
-    "sha256": "767d09d2f1a21441e9a63c5c1aef915bd9a61d9080e284fba41cd62db240490e"
+    "sha256": "ba881862709cf869ece87cdc4a7dc2f7b517fabb49ddb3fa0d5d75fed3f03038"
   },
   {
     "path": "lab/install-legacy-portal-backend.py",
-    "sha256": "69a788dd06dea697ace9deffee20dc493a037b3f72da6415759b4e3b5a44ce81"
+    "sha256": "e0810194d8becab4b9362954229a79afd80a1f4ab0aa91fe5a2c63695b9cba1e"
   },
   {
     "path": "lab/install-odoo-modules.py",
@@ -1545,19 +1545,19 @@
   },
   {
     "path": "lab/install-persona-workspaces.py",
-    "sha256": "9ffc1cf7582d70ab7b8d7a00b2a77132cab83dca03cd876af56bbba970283722"
+    "sha256": "838c1484e1b9a401a570cd4b3b636a799545e9dd614c8221bd2a825a60254a50"
   },
   {
     "path": "lab/install-registration-integration.py",
-    "sha256": "ecdfbc913a6b413c144e0d6c9fc745f85cb6d63d81440c013af3b393fe32a46f"
+    "sha256": "2b26f0a9436d1754b565b1950b458e3b598576d36bd11ca3c00008af49761cfa"
   },
   {
     "path": "lab/install-sitewide-ux.py",
-    "sha256": "89c59568167a4e5e22834fe02a9e505b4d2335729cf77b3f50a1e2ea775af8d2"
+    "sha256": "713d70e0c8674bdb1360348e7b468352ff89d98e4dc17d787b3336e28f197910"
   },
   {
     "path": "lab/install-startup.py",
-    "sha256": "d225d497a555be7974fa43db2280df762bf6f57f1ee8cd3d8e5d3adf1257305b"
+    "sha256": "473f6f1736606bc18e9a43d8f1e96f9f2ae0a099ff5ffe4a505104f2e154e469"
   },
   {
     "path": "lab/installed-versions.json",
@@ -1565,7 +1565,7 @@
   },
   {
     "path": "lab/isolate-beneficiary-domain.py",
-    "sha256": "f020453902e7b99bee87796028ba3cbe13dd5288e386d0603aa5ee6e4cdf6c04"
+    "sha256": "f41ec84a0b642555aec0672ef623a59a5eac555427029dcab0e67685d3556a5a"
   },
   {
     "path": "lab/knowledge-seed.json",
@@ -1841,7 +1841,7 @@
   },
   {
     "path": "lab/lab-home.html",
-    "sha256": "461ae4e879c82b658660ff2d185ff68252052e5baabd5c5b831d8105d87566e3"
+    "sha256": "c20f25f16d80f4d873b2812e5ad47fa9d59cbfbc6c1723f8885285503e9641b5"
   },
   {
     "path": "lab/labdb.py",
@@ -1849,7 +1849,7 @@
   },
   {
     "path": "lab/link-batch-applications.py",
-    "sha256": "7537d2987eb40e8bb7ec303598adf8f705a809c73c2df782d3b8f4225a68e8db"
+    "sha256": "1eee534e877fa4bc5ef36bcc978fe5729b30cc37a54c644abeb39f4b9d8da3dc"
   },
   {
     "path": "lab/local_ai.py",
@@ -1857,11 +1857,11 @@
   },
   {
     "path": "lab/localize-approval-policies.py",
-    "sha256": "06cc6e9cc5f3f3c25b41e5767d5bdb65cbaa58c82b99a1c77ac805b1a882aa2f"
+    "sha256": "95fffdecf5f3e9236c0aafa5d8d2725f7294a9141c908a8bd9c3d0f580a41f6e"
   },
   {
     "path": "lab/localize-registry.py",
-    "sha256": "869c659cdee26e0c41f04b2c55199af738e4dfbf5f5ddfc89404cf20880f9ce7"
+    "sha256": "5e10223aff61073736295b73f7c4fe124e174d0ce7e85edb2ba40499ec39ffb9"
   },
   {
     "path": "lab/nigeria-geography.json",
@@ -1909,11 +1909,11 @@
   },
   {
     "path": "lab/reconcile-helm.py",
-    "sha256": "d65f3ffbfd36211fb0cba90b41158fb255a86f3b382fc47ee39ba31ba27c023f"
+    "sha256": "048ed5403f326477032ff747429d69134c52ee31d0b9e064b592e09505b5d0e3"
   },
   {
     "path": "lab/register-iam-app.py",
-    "sha256": "1f6e8679c09ce99331d786c6f3544f1a3162095afb4031e8314be992597de778"
+    "sha256": "f69704d635c58a0eb002a5e5153020affbf1022aa16859a352c44ba193cdcb1e"
   },
   {
     "path": "lab/registration-requirements.txt",
@@ -4909,7 +4909,7 @@
   },
   {
     "path": "lab/repair-metadata.py",
-    "sha256": "0621c58024a827dd458f111cb28cd7691f56330fb714a0cb1e929e77043055ad"
+    "sha256": "fb5452c80c38f16a81809c256fc0c47edb9b839a03340da0fa62f490be4c33d5"
   },
   {
     "path": "lab/repair-pbms-bridge-helper.py",
@@ -4925,7 +4925,7 @@
   },
   {
     "path": "lab/repair-seed-status.py",
-    "sha256": "2da8c209071f3b7c2b8882880ca588453cb09492a8bff9fa859c7c7dbefeaca4"
+    "sha256": "06c47535f38762ced48bc0b71c0f211e611283bbf675a18c1cdea774adbe5ce5"
   },
   {
     "path": "lab/resume-approved-task.py",
@@ -4933,11 +4933,11 @@
   },
   {
     "path": "lab/save-baseline.py",
-    "sha256": "b0ab78375c4de3901daa5b5b6cfe44a7c4be65ec3a1bdabb1e1fb12d012d665d"
+    "sha256": "c84351b3842715fd3e62a6b6268f1e882fc6cea81cf8dfbf79784d00c84f032c"
   },
   {
     "path": "lab/seed-all-demo-accounts.py",
-    "sha256": "f58194adf0de66ea7e770bc68a79bf0bba08cf642885847a94e53c7e549184eb"
+    "sha256": "6922ebd3838b68304c8c431ce84891ee14f756497c7a00929532aa464fb1041f"
   },
   {
     "path": "lab/seed-demo-coordinates.py",
@@ -4945,11 +4945,11 @@
   },
   {
     "path": "lab/seed-modern-nigeria.py",
-    "sha256": "a49b2c873253d8bdf7aa0af91e1c27d93dd8563db5ff1b52031bd95028c05d9a"
+    "sha256": "d726617b373b845ab6dc1711347f35e04979368af8a89ab14290df8da8c74d65"
   },
   {
     "path": "lab/seed-nigeria-master.py",
-    "sha256": "2247f142c6a859ec8967855205e35595106a46781d61edf107c3ef8cf5bac78d"
+    "sha256": "1fb7b0ef97a13701bd6ee02e82af4303ddb4952d0dc458161b4a99dc1191ab78"
   },
   {
     "path": "lab/seed-odoo-nigeria.py",
@@ -4957,15 +4957,15 @@
   },
   {
     "path": "lab/seed-platform-batch.py",
-    "sha256": "75ad0481e2c012a5e2ed9affc4019d0a38ee34fa49a75e4e2dce7a66cbd7882f"
+    "sha256": "ea1e30eb4a6bb4f95709e5d375285eef0a2e61bc25e2d69492cd2773c5ee98b5"
   },
   {
     "path": "lab/seed-portal-form.py",
-    "sha256": "d6ebb1b64b1b857beb17ae48bc2de0af4335bba81f6702ab512109bcb27d4fe4"
+    "sha256": "26c7a89aa0b13784ed5e043cc32bcf99094c8c5c279999ab9eb2ed5c4701cbe4"
   },
   {
     "path": "lab/seed-portal.py",
-    "sha256": "b379b8f76efe1363c8d3b595244d425b304282d4cdcd495f9c4954d4ba93b114"
+    "sha256": "a4ce3d4665718a09fed7a1367a31f8ba7e0e0e3c99aa10987c6b96b53b47839a"
   },
   {
     "path": "lab/sitewide-ui/Sitewide-UX-Handover.txt",
@@ -4989,7 +4989,7 @@
   },
   {
     "path": "lab/smoke-check.py",
-    "sha256": "1fe66b6766dc51235f3e154218eb376d34574baac6498d89f338f1e5496aaf9f"
+    "sha256": "3d521f6d786a98ddc00b2fca5851b9f3db5fb0f0ddb8a9fa6619e613e6d360a3"
   },
   {
     "path": "lab/start-lab-host.sh",
@@ -4997,7 +4997,7 @@
   },
   {
     "path": "lab/sync-supporting-db-passwords.py",
-    "sha256": "0f0ac86650e50b365b2e01ec64d964c1be68c6f06ea85334866e8535d191bb15"
+    "sha256": "4f63d081b4af6ad26951a001eab8f34f37e4c734acb0131859887a9bc8c2bf20"
   },
   {
     "path": "lab/test-bridge-mapper.py",
@@ -5021,7 +5021,7 @@
   },
   {
     "path": "lab/test-pbms-entitlements.py",
-    "sha256": "c4eeb2be9835356651996c88db62b624e143444d9820c3d179b35623068ceeba"
+    "sha256": "e317cfd360b9b01c63a883bfe39401b84321499faecc1689d77319bf1678ab8d"
   },
   {
     "path": "lab/test-persona-workspaces.py",
@@ -5037,11 +5037,11 @@
   },
   {
     "path": "lab/test-registry-approval.py",
-    "sha256": "f9989a96bff94751fb8baf4d373e6fd3a80000c883133f6cc66780a7297ebb5f"
+    "sha256": "803b176ee2e5e9094d049380094725d2eb30247b7c2f3996513c34b01a633767"
   },
   {
     "path": "lab/test-signed-mapper.py",
-    "sha256": "f5b6a26545f195d02d4cacd8d034d1f6cd90b7dfa61e8fa2295adadb9c8bb228"
+    "sha256": "429a2bd66cbcee47a9845cc2468260e709e8aeeabf9cb40c1aeb290ce486d902"
   },
   {
     "path": "lab/tune-pbms-workers.py",
@@ -5101,7 +5101,7 @@
   },
   {
     "path": "lab/validate-handover.py",
-    "sha256": "49c4773fc647b3fb060f45bd88f96053d3c303536221042ac7589e64e63a27a8"
+    "sha256": "4f6701ab751b4d05f4548ede699d6270662efd19940c0cbee7a6d2658f111a73"
   },
   {
     "path": "lab/verify-backup.py",
@@ -5109,15 +5109,15 @@
   },
   {
     "path": "lab/verify-geography.py",
-    "sha256": "6ac59eaeb74bc03b8fbb4546cc129e355cb5e523f01917a2839d5a3d2b111b28"
+    "sha256": "5820043a019bb62576b216a36553340960f4e149c1a23d8ee045ae79fb83c89c"
   },
   {
     "path": "lab/verify-iqs-branding.py",
-    "sha256": "0e203871b9740b7eddbfe2664aea6c235830b20b1192121d8a3ce4c849e56ead"
+    "sha256": "d3ead5e3ffdaead3c92385175d52369ba064e9cd25a3a88bc6e37a50bdf1286a"
   },
   {
     "path": "lab/verify-platform-batch.py",
-    "sha256": "f6a7cf1be0f0302a89733fb372c9298fb49b3863cf93e028bebc4fc2b2186aa8"
+    "sha256": "c51776894413cda889c2ca21cf1f7ec526cda0f046b47f1f8b5db354aac4973a"
   },
   {
     "path": "lab/verify-public-sandbox.py",
@@ -5245,7 +5245,7 @@
   },
   {
     "path": "downloads/v2/NigeriaG2P-NSIPA-Complete-Handoff-v2.zip",
-    "sha256": "cb396dfdc2358dd3e09336483386a99b041dc052e124934b3afc0e97bbf82521"
+    "sha256": "e742e637edd7ed17193515f24fc20a7f4fd7e9db7b06cd14b43915b56bce072c"
   },
   {
     "path": "downloads/v2/NigeriaG2P-NSIPA-Complete-Handoff-v2.zip.sha256",
@@ -5253,7 +5253,7 @@
   },
   {
     "path": "downloads/v2/NigeriaG2P-UX-UI-Design-Package-v2.zip",
-    "sha256": "feedfc0f8c2a0f65350afde3e18023224e1efa71dcf5b934fa993bb3715720de"
+    "sha256": "24968f0b23591e9e7c1017d94a71a446b19ec8c1fca6b6709260761ddee00bd9"
   },
   {
     "path": "downloads/v2/NigeriaG2P-UX-UI-Design-Package-v2.zip.sha256",
@@ -5261,7 +5261,7 @@
   },
   {
     "path": "downloads/v2/OpenG2P-Experience-Kit-v2.zip",
-    "sha256": "6005044c6b3c803d33d02e1e03da486664627d60b3edb372ca11117f17db1405"
+    "sha256": "074145000f87251ea768c1449dc27dba60da9eaf30ddd8feb8254a7d98f1c57b"
   },
   {
     "path": "downloads/v2/OpenG2P-Experience-Kit-v2.zip.sha256",
@@ -5385,15 +5385,15 @@
   },
   {
     "path": "experience-kit/branding-source/build.cjs",
-    "sha256": "a8574401ca928a8f940e1b4ec70cbebee4e0e95916c4e0e300463f7ede06d3a3"
+    "sha256": "96bd2cdb0ca41a367f2dab5e5b8720cf6ac7ce23ac755d6a5956864b3ebed524"
   },
   {
     "path": "experience-kit/branding-source/export.jsx",
-    "sha256": "0a9999d670af9ef7d6bbc1a8891fc7373ed53c69daf1ec2dd78ba60640b8be86"
+    "sha256": "f740318c982870e728a505301aa2bbb8c55dda291002853cb75e0bdb0feb5d76"
   },
   {
     "path": "experience-kit/branding-source/outline.jsx",
-    "sha256": "e8630bb2d4dbf4241507fd86d4b31ca46606d9cec28a6ee1ab26d0a16e044fc3"
+    "sha256": "a6151d39bd6e46b366497b5b489daa406c03a64c614bcbddb2fec4f98a72096d"
   },
   {
     "path": "experience-kit/branding-source/reference-nipc.jpg",
@@ -5465,7 +5465,7 @@
   },
   {
     "path": "downloads/v3/NigeriaG2P-NSIPA-Complete-Handoff-v3.zip",
-    "sha256": "2ca41a31311e228e129fbc2e287334a93e230afdff6b7038158a9c483557e355"
+    "sha256": "f63e06c186093734384e4ea497f1553c7f95dd15195d1734fdb0c5a28b5a43fc"
   },
   {
     "path": "downloads/v3/NigeriaG2P-NSIPA-Complete-Handoff-v3.zip.sha256",
@@ -5473,7 +5473,7 @@
   },
   {
     "path": "downloads/v3/NigeriaG2P-UX-UI-Design-Package-v3.zip",
-    "sha256": "604132831b60e4afabb40bd05c84c7687cd4a8005e15ba3c3e67dd9f33c19216"
+    "sha256": "301f11ad637a24210b209587947978eaa2b4c4198f943f5cc250c492dae9ff53"
   },
   {
     "path": "downloads/v3/NigeriaG2P-UX-UI-Design-Package-v3.zip.sha256",
@@ -5481,7 +5481,7 @@
   },
   {
     "path": "downloads/v3/OpenG2P-Experience-Kit-v3.zip",
-    "sha256": "058bc0b7bab6210ee9a7c318abe318e3e3cdc9a88df3f229da0ee9fc81a22fb9"
+    "sha256": "42e8d6accb0e4bff024f4960fd31ed215231c70564b291b3ac1689a2e295150f"
   },
   {
     "path": "downloads/v3/OpenG2P-Experience-Kit-v3.zip.sha256",
@@ -5621,7 +5621,7 @@
   },
   {
     "path": "lab/Territorial-Intelligence-Handover.txt",
-    "sha256": "2b3addad5c361128b68f6052251ee23828337c02b658422babbe5d46b5baf4d5"
+    "sha256": "355fe97b8269a61c7f0d7e1aea98de1ce52b0e74f777dd6ee11d99453559669b"
   },
   {
     "path": "lab/analytics_sources.py",
@@ -5713,7 +5713,7 @@
   },
   {
     "path": "lab/field-app/publish_preview.py",
-    "sha256": "8cb264afbb070d1bd46181fd124f6e867a5fb5716999489df6220a078f12c745"
+    "sha256": "9bcb1b79da22c8b10ecc7c7028db08f430b37baf6c291c83e674da853ed60fcc"
   },
   {
     "path": "lab/field-app/sw.js",
@@ -5721,19 +5721,19 @@
   },
   {
     "path": "lab/install-jos-cct.py",
-    "sha256": "9f4c63f6924563b3e09db05aebfc794d4d08ecd575924a49fae9a0a6a139bca9"
+    "sha256": "e99c830747c387f5032dfbbd20873cb680cc4f449fccc2fe6452fe25a217afe5"
   },
   {
     "path": "lab/install-jos-connected.py",
-    "sha256": "c17857bbc46a1b20c93c94afed6db54fd32ffaa7169d95f9ca3af4d3c2f4235f"
+    "sha256": "5032ee02c727686988a89ea5c803508ae96820520f6503970be3c72d34c42b0f"
   },
   {
     "path": "lab/install-public-territories.py",
-    "sha256": "124e3f03441ea86fd8a3b082d2c30a7677d913a7a4012a559c95a81148f5d176"
+    "sha256": "0726d98148cbd2db3acd83958b551274a9b8f57493708e9a7efc5d0b4943d772"
   },
   {
     "path": "lab/install-service-dashboards.py",
-    "sha256": "f3d2ac1a17426ccdd060a02b77507981391044f390d76a7355f7c4f7b81cea9a"
+    "sha256": "4ae8c4abbb39f0cb06ec54ef2d486df5e8ed44e54370e47f6dab04f7dc4d57e4"
   },
   {
     "path": "lab/jos-cct/brief.html",
@@ -5985,7 +5985,7 @@
   },
   {
     "path": "lab/test-jos-connected.py",
-    "sha256": "be9a2536cc7e843bcef00c5633f446ca561af9c774472b35b04f7ab0e89ce5b2"
+    "sha256": "28d3143d893e1c3b27900fca19cd00b28ec31898e095ba39e733e121ed13aaa0"
   },
   {
     "path": "lab/test-representatives-setup.py",
@@ -5997,15 +5997,15 @@
   },
   {
     "path": "lab/verify-jos-cct.py",
-    "sha256": "48b5965459f9034e8d387d2f80c89821593e52deaca1f3c0691964a22a6b79ca"
+    "sha256": "d13d3f20b404d041e4f405d8414830a7e3336c900ab6b404be30b55c36a96e33"
   },
   {
     "path": "lab/verify-jos-minister.py",
-    "sha256": "5b91278eac5e529dca9c88e6984084574b61068df12cf9cb0b1cba7414da9d91"
+    "sha256": "a2153f6043b6c6a974b74abc2c3a01dcb62356ad83024b40543583b4a1a6a4b8"
   },
   {
     "path": "lab/verify-jos-native.py",
-    "sha256": "6af0df6b52b7fa2440449d51cb57a93be92156ad0ddbcb7f6efaf3e58cea4183"
+    "sha256": "5206bead57077c2a93b1563fd1d03549c670f89a351d488c2128dc1d9bf3e3d1"
   },
   {
     "path": "lab/verify-public-territories.py",
@@ -6129,11 +6129,11 @@
   },
   {
     "path": "lab/pbms-react/test-connected-payments.py",
-    "sha256": "e64d445f7097f6e96c177880b4fcff628909b930668eeb82e5f8e5779746a5b9"
+    "sha256": "01da3be8aa646a8407bf7534fb67bae11c4da15e9e8c8454087f4e35cfd50cf9"
   },
   {
     "path": "lab/pbms-react/test-native-approval.py",
-    "sha256": "2b065cfc595ed9694c650658ea8c999dfadf04c16069e1a269c1a6f8ea9a5ee2"
+    "sha256": "810ded6c8a0da5fc0da50c35f04cb256d6c2f16132b7592854267c3d922c7c89"
   },
   {
     "path": "lab/pbms-react/verify-connected-payment-report.cjs",
@@ -6141,15 +6141,15 @@
   },
   {
     "path": "lab/pbms-react/verify-connected-reconciliation.py",
-    "sha256": "89b9a56d230ff028586a3fc7b033477d3612f5da9f50586d77e62bd11825f391"
+    "sha256": "bc94b73167803cd485c198b86f877f4c3e1f6454a2b2200ed664a2a7fa7d94d2"
   },
   {
     "path": "lab/pbms-react/verify-connected-snapshot.py",
-    "sha256": "1fc127f802fc583ff3cdfb88a2c74971c451987521b1c8e29aac1210739fbe1a"
+    "sha256": "55d95d7567a4a899db8568f43e7f2073ee5f839d03542403e38d6cf1d1d47c15"
   },
   {
     "path": "lab/pbms-react/verify-connected-worker-replay.py",
-    "sha256": "fdb54da8f36c7f9c9135fae3a45b0a5f3f98131e2bcd246a785997b5214aa34f"
+    "sha256": "d04721206005df5f98de2931176e2ab943f9034eda6124bdde8bbdbcb16d5f07"
   },
   {
     "path": "lab/pbms-react/verify-sidebar-removal.cjs",
@@ -6221,7 +6221,7 @@
   },
   {
     "path": "lab/pbms-react/test-geographic-analytics.py",
-    "sha256": "f186c2c8607e161160bfa711a4ca7715f0a76cdb93f1da862c341c4ce7dc80a2"
+    "sha256": "0bb5439456158be406a8497a0e329b702c15788c3b3dc73c8a918898aa57a59e"
   },
   {
     "path": "source-snapshots/2026-11-16-programme-analytics/README.md",
@@ -6245,7 +6245,7 @@
   },
   {
     "path": "lab/Analytics-Operations.md",
-    "sha256": "4cb4ce0df7adc3302b15246d3df7510c179c4b63867c075147eb65b5ca5579aa"
+    "sha256": "acd4a665b5ed113414fb844ba972960d65b0a4e207404092ef50f8a0b60e98ff"
   },
   {
     "path": "lab/geographic_reporting.py",

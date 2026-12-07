@@ -1,5 +1,5 @@
 import os,pathlib,json,time,requests
-r=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react');f=json.loads((r/'evidence/connected-payments/fixture.json').read_text());c=json.loads(pathlib.Path(os.environ.get('PBMS_APPROVAL_ACCOUNTS_FILE','/opt/openg2p-lab/pbms-react/nsipa-presentation-credentials.json')).read_text())['payment']
+r=pathlib.Path('/opt/nsipa-current/lab/pbms-react');f=json.loads((r/'evidence/connected-payments/fixture.json').read_text());c=json.loads(pathlib.Path(os.environ.get('PBMS_APPROVAL_ACCOUNTS_FILE','/opt/openg2p-lab/pbms-react/nsipa-presentation-credentials.json')).read_text())['payment']
 origin='https://g2p-pbms.wverve.in';s=requests.Session()
 a=s.post(origin+'/web/session/authenticate',json={'jsonrpc':'2.0','method':'call','params':{'db':'pbmsdb','login':c['login'],'password':c['password']},'id':1},timeout=30).json();assert a.get('result',{}).get('uid')
 def api(path,data=None):

@@ -1,6 +1,6 @@
 """Install the persistent WSL intake integration and its OIDC clients."""
 import json,subprocess,pathlib,shutil,os,yaml,requests
-SRC=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');ROOT=pathlib.Path('/opt/openg2p-lab/registration');ROOT.mkdir(exist_ok=True)
+SRC=pathlib.Path('/opt/nsipa-current/lab');ROOT=pathlib.Path('/opt/openg2p-lab/registration');ROOT.mkdir(exist_ok=True)
 def run(*args):return subprocess.check_output(args,text=True).strip()
 pwd=yaml.safe_load(pathlib.Path('/opt/openg2p-lab/credentials.yaml').read_text())['admin_password']
 kc='http://'+run('kubectl','-n','nigeria','get','svc','commons-keycloak','-o','jsonpath={.spec.clusterIP}')

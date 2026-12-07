@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 for table in ['g2p_register_individuals','g2p_register_households','g2p_register_definitions','g2p_register_sections','g2p_registry_awe_policy_configurations']:
  print(table,query('register',f"SELECT column_name, data_type, is_nullable, column_default FROM information_schema.columns WHERE table_name='{table}' ORDER BY ordinal_position;"))

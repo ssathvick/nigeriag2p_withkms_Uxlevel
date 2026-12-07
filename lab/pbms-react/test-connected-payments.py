@@ -1,5 +1,5 @@
 import os,pathlib,json,time,datetime,xmlrpc.client
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react')
+root=pathlib.Path('/opt/nsipa-current/lab/pbms-react')
 exec((root.parent/'inspect-pbms-react.py').read_text().split('models =')[0])
 checks=[]
 def ok(s):checks.append(s);print('PASS',s,flush=True)

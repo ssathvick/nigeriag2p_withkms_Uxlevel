@@ -1,5 +1,5 @@
 import pathlib,subprocess,hashlib,json
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react')
+root=pathlib.Path('/opt/nsipa-current/lab/pbms-react')
 local=(root/'nsipa_approval/models.py').read_bytes();live=subprocess.check_output(['kubectl','-n','nigeria','exec','deploy/pbms-odoo','--','cat','/opt/odoo/extraaddons/openg2p-pbms/nsipa_approval/models.py'])
 assert local.decode().replace('\r\n','\n')==live.decode().replace('\r\n','\n')
 exec((root.parent/'inspect-pbms-react.py').read_text().split('models =')[0])

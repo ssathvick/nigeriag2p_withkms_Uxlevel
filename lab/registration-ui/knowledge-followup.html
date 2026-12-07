@@ -12,7 +12,7 @@
 <p>Original publication batch of {{batch.cohort}} guides. {{batch.published}} published and verified, {{batch.awaiting}} awaiting independent approval and {{batch.returned}} returned by the reviewer{% if batch.other %}, with {{batch.other}} other outcomes recorded{% endif %}.</p>
 {% if batch.corrected_publications %}<p>{{batch.corrected_publications.finding}}</p>{% endif %}
 {% if batch.last_check %}<p>{{batch.last_check.finding}}</p>{% endif %}
-{% if batch.assigned_editorial_approval %}<p>Codex recorded {{batch.assigned_editorial_approval}} editorial approvals at the portal owner's direction.{% if batch.published %} <a href="?show=published">View the verified publications</a>.{% else %} The editor requires an independent approval before publication.{% endif %}</p>{% endif %}
+{% if batch.assigned_editorial_approval %}<p>The review tool recorded {{batch.assigned_editorial_approval}} editorial approvals at the portal owner's direction.{% if batch.published %} <a href="?show=published">View the verified publications</a>.{% else %} The editor requires an independent approval before publication.{% endif %}</p>{% endif %}
 {% endif %}
 <p>{{report.draft}} guides have outstanding editorial actions. Recommendations apply to the current submitted and published versions. Reviewers record their decisions in the guide editor.</p>
 <p><a href="?show=approve">Recommended for approval ({{recommendations['Approve']}})</a> · <a href="?show=return">Recommended for return ({{recommendations['Return']}})</a> · <a href="?show=draft">Open editorial actions ({{report.draft}})</a></p>

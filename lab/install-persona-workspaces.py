@@ -1,7 +1,7 @@
 """Install the reversible React workspace update without recreating OIDC clients or fixtures."""
 from pathlib import Path
 import datetime,shutil,sqlite3,subprocess
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration')
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration')
 backup=root/'persona-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 for name in ['registration_app.py','registration_workspaces.py','nigeria_geography.py','nigeria-geography.json']:
  if (root/name).exists():shutil.copy2(root/name,backup/name)

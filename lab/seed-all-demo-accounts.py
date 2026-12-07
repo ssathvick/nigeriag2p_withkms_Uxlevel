@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/test-signed-mapper.py').read())
+exec(open('/opt/nsipa-current/lab/test-signed-mapper.py').read())
 import copy
 records=json.load(open('/opt/openg2p-lab/nigeria-fixtures.json'))
 links=[]

@@ -1,5 +1,5 @@
 import pathlib,json,subprocess,base64,sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 path=pathlib.Path('/opt/openg2p-lab/package-audit/openg2p_registry_core/services/g2p_register_metadata_service.py')
 code=path.read_text().replace('async_sessionmaker(dbengine.get(), expire_on_commit=False)','get_async_session_maker()')

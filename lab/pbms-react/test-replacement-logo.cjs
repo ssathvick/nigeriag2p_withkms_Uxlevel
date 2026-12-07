@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');const assert=require('assert/strict');
-const out='H:/Nigeria_Mosip/codex/output/logo-replacement';fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/logo-replacement';fs.mkdirSync(out,{recursive:true});
 const creds=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','cat','/opt/openg2p-lab/registration/mbr-demo-credentials.json'],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});let page;const checks=[];const errors=[];try{
  const context=await browser.newContext({viewport:{width:1440,height:1050},ignoreHTTPSErrors:true});page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));

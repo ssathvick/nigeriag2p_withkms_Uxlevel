@@ -1,5 +1,5 @@
 from pathlib import Path
-base=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android')
+base=Path('/opt/nsipa-current/lab/field-app/android')
 p=base/'src/org/nigeriag2p/field/MainActivity.java';s=p.read_text(encoding='utf-8-sig')
 a=s.index(' javax.crypto.SecretKey secret()');b=s.index(' void alert(',a)
 s=s[:a]+''' String endpoint="";void load(){synchronized(FieldStore.LOCK){try{JSONObject all=FieldStore.read(this);records=all.getJSONArray("records");endpoint=all.optString("endpoint","");}catch(Exception e){alert("Storage error","Could not open device storage.");}}}

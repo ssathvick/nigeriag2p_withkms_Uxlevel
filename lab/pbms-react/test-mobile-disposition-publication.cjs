@@ -1,5 +1,5 @@
 const{chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
-const out='H:/Nigeria_Mosip/codex/output/mobile-disposition-verification',state=JSON.parse(fs.readFileSync(out+'/returned.json','utf8')),phase=process.argv[2];
+const out='C:/nsipa-current/output/mobile-disposition-verification',state=JSON.parse(fs.readFileSync(out+'/returned.json','utf8')),phase=process.argv[2];
 const email=phase==='level1'?'abutu@gmail.com':phase==='level2'?'adaku@gmail.com':'aarin@gmail.com';
 (async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const checks=[],errors=[];try{const p=await b.newPage({ignoreHTTPSErrors:true,viewport:{width:1440,height:1000}});p.on('pageerror',e=>errors.push(e.message));const creds=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));await p.goto('https://g2p-register.wverve.in/en');await p.locator('#username').fill(email);await p.locator('#password').fill(creds[email].password);await p.locator('form').filter({has:p.locator('#password')}).locator('[type=submit]').click();await p.waitForURL('**/en**');
 const approval=phase==='level1'||phase==='level2',published=phase==='published';const list=published?'/register/household':approval?'/tasks/intake-form':'/intake-form/household';

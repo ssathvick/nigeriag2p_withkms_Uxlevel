@@ -1,7 +1,7 @@
 """Install persistent NSIPA native PBMS extension with backup and declared pod mount."""
 import datetime,json,pathlib,subprocess,tarfile,io,time,socket
 socket.setdefaulttimeout(15)
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react')
+root=pathlib.Path('/opt/nsipa-current/lab/pbms-react')
 def cmd(args,**kw):return subprocess.run(args,check=True,**kw)
 def k(args,**kw):return cmd(['kubectl','-n','nigeria']+args,**kw)
 stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S')

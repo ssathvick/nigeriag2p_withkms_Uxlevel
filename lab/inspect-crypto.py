@@ -1,5 +1,5 @@
 import sys,subprocess,json,requests
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 print(query('mosip_keymgr',"SELECT table_schema,table_name FROM information_schema.tables WHERE table_name LIKE '%key%';"))
 for service in ['commons-services-keymanager','spar-openg2p-spar-mapper-api','bridge-api','openg2p-g2p-bridge-example-bank-api']:

@@ -1,6 +1,6 @@
 import datetime,json,pathlib
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence')
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
+root=pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence')
 fixtures=json.loads((root/'workflow-fixtures.json').read_text())
 for f in fixtures:
     record=call('g2p.program.definition','read',[[f['program_id']]],{'fields':['program_mnemonic']})[0]

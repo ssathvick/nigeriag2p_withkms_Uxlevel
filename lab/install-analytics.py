@@ -2,7 +2,7 @@
 from pathlib import Path
 import datetime,json,shutil,sqlite3,subprocess,time
 import requests
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration')
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration')
 backup=root/'analytics-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 targets=[(src/name,root/name) for name in ['registration_app.py','knowledge_management.py','platform_analytics.py','analytics_sources.py']]
 targets += [(src/'registration-ui'/name,root/'templates'/name) for name in ['analytics.html','base.html','knowledge-library.html','knowledge-admin.html']]

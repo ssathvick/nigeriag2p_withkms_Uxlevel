@@ -1,6 +1,6 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/bootstrap-portal.py').read())
+exec(open('/opt/nsipa-current/lab/bootstrap-portal.py').read())
 odoo_call=call
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/repair-keycloak.py').read())
+exec(open('/opt/nsipa-current/lab/repair-keycloak.py').read())
 beneficiary_realm=url+'/admin/realms/beneficiary'
 if session.get(beneficiary_realm).status_code==404:
  session.post(url+'/admin/realms',json={'realm':'beneficiary','enabled':True,'displayName':'Nigeria Beneficiary UX Lab','sslRequired':'external'}).raise_for_status()

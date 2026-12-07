@@ -30,5 +30,5 @@ with r.app.test_request_context('/registration/simulation'):
     html=html.replace('href="/registration/static/style.css"','href="https://g2p.wverve.in/registration/static/style.css"')
     html=html.replace('src="/iqs-brand/iqs-logo.png"','src="https://g2p.wverve.in/iqs-brand/iqs-logo.png"')
     html=html.replace('<form method="post"','<form onsubmit="return false" method="post"')
-    Path('/mnt/h/Nigeria_Mosip/codex/outputs/simulation-preview.html').write_text(html)
+    Path('/opt/nsipa-current/source-output/outputs/simulation-preview.html').write_text(html)
 print(json.dumps({'counts':r.simulation_report()['counts'],'synthetic':True}))

@@ -1,5 +1,5 @@
 import sys,pathlib,json,subprocess,xmlrpc.client,yaml
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 root=pathlib.Path('/opt/openg2p-lab'); out={}
 password=yaml.safe_load((root/'credentials.yaml').read_text())['admin_password']

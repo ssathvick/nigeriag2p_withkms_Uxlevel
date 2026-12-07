@@ -1,5 +1,5 @@
 import pathlib,json
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/verify-api.py').read_text().split('checks=[]')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/pbms-react/verify-api.py').read_text().split('checks=[]')[0])
 for host in ['pbms.nigeriag2p.com','g2p-pbms.wverve.in']:
     BASE='https://'+host
     session=requests.Session()

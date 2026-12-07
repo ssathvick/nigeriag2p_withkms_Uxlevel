@@ -1,7 +1,7 @@
 import sys,json,unittest,tempfile,time
 from pathlib import Path
 from unittest.mock import patch,MagicMock
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 import registration_app as r
 import jos_connected as j
 class Controls(unittest.TestCase):

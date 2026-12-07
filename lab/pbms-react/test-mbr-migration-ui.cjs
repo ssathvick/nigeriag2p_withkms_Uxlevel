@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const {execFileSync}=require('child_process');const fs=require('fs');const assert=require('assert/strict');
 const credentials=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','cat','/opt/openg2p-lab/registration/mbr-demo-credentials.json'],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
 const base='https://g2p.wverve.in/registration/mbr';const sid='718cc3ad-7f81-46cb-aea0-2696bb15e732';
-const out='H:/Nigeria_Mosip/codex/output/mbr-migration-verification';fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/mbr-migration-verification';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});let checks=0;const errors=[];let page;
  try{const context=await browser.newContext({viewport:{width:1440,height:1050},ignoreHTTPSErrors:true});page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   const legacy=await context.request.get('https://g2p-register.wverve.in/en',{maxRedirects:0});assert.equal(legacy.status(),302);assert(legacy.headers().location.includes('/registration/mbr/legacy'));checks++;

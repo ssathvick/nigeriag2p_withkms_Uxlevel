@@ -1,5 +1,5 @@
 const{chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
-const out='H:/Nigeria_Mosip/codex/output/mobile-disposition-verification',phase=process.argv[2],branch=phase.startsWith('reject2')?'rejected-level2':phase.startsWith('reject')?'rejected':'returned',s=JSON.parse(fs.readFileSync(out+'/'+branch+'.json','utf8'));
+const out='C:/nsipa-current/output/mobile-disposition-verification',phase=process.argv[2],branch=phase.startsWith('reject2')?'rejected-level2':phase.startsWith('reject')?'rejected':'returned',s=JSON.parse(fs.readFileSync(out+'/'+branch+'.json','utf8'));
 const action=(phase==='return-action'||phase==='return2-action')?'Return for correction':(phase==='reject-action'||phase==='reject2-action')?'Reject permanently':phase==='level1'||phase==='level2'||phase==='reject2-level1'?'Approve':null;
 const email=['level2','return2-action','reject2-action'].includes(phase)?'adaku@gmail.com':action?'abutu@gmail.com':'aarin@gmail.com';
 const correction=s.correction_expected||'Fictional community corrected after mobile review';

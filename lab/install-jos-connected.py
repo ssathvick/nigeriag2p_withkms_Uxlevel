@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,datetime,json,subprocess,sqlite3,requests,time
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration');backup=root/'jos-connected-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration');backup=root/'jos-connected-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 manifest=[]
 for source,target in [(src/'registration_app.py',root/'registration_app.py'),(src/'jos_connected.py',root/'jos_connected.py'),(src/'registration-ui/jos-connected.html',root/'templates/jos-connected.html'),(src/'registration-ui/jos-minister.html',root/'templates/jos-minister.html')]:
  saved=backup/str(len(manifest))

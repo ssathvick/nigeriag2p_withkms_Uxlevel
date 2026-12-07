@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java')
+p=Path('/opt/nsipa-current/lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java')
 s=p.read_text(encoding='utf8')
 s=s.replace('if(!oldLat.equals(val("lat"))||!oldLon.equals(val("lon")))set(record,"accuracy","");inputs.clear();}', 'if(!oldLat.equals(val("lat"))||!oldLon.equals(val("lon")))set(record,"accuracy","");}')
 s=s.replace('void screen(String title){root=', 'void screen(String title){cancelLocation();root=')

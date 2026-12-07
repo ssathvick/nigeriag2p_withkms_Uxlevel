@@ -1,5 +1,5 @@
 import json,pathlib,sys,subprocess,requests
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 r=pathlib.Path('/opt/openg2p-lab');data=json.loads((r/'batch-pm-api.json').read_text())
 for p in ['/partners/requests/onboarding','/partners/requests/{request_id}/approve','/partners/{partner_id}/disable']:
  b=data['paths'][p]['post'].get('requestBody',{});print(p,b)

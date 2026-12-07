@@ -1,5 +1,5 @@
 import pathlib,subprocess,yaml,json,sys,os
-root=pathlib.Path('/opt/openg2p-lab');workspace=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+root=pathlib.Path('/opt/openg2p-lab');workspace=pathlib.Path('/opt/nsipa-current/lab')
 password=yaml.safe_load((root/'credentials.yaml').read_text())['admin_password']
 for folder,dirs,files in os.walk(workspace):
  dirs[:]=[d for d in dirs if d not in ['.git','node_modules','__pycache__']]

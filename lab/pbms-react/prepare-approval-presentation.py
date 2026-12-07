@@ -1,5 +1,5 @@
 import pathlib,json,xmlrpc.client,time
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 creds=json.loads(pathlib.Path('/opt/openg2p-lab/pbms-react/nsipa-presentation-credentials.json').read_text());entry=creds['admin']
 auth=xmlrpc.client.ServerProxy('http://'+ip+'/xmlrpc/2/common').authenticate('pbmsdb',entry['login'],entry['password'],{})
 def staff(m,method,args=None,kw=None):return xmlrpc.client.ServerProxy('http://'+ip+'/xmlrpc/2/object').execute_kw('pbmsdb',auth,entry['password'],m,method,args or [],kw or {})
@@ -17,5 +17,5 @@ if b:benefit=b[0]
 else:benefit=staff('g2p.benefit.codes','create',[{'benefit_mnemonic':'NSIPA_PRESENTATION_CASH','benefit_type':'CASH_DIGITAL','measurement_unit':'NGN','decimal_places':2}])
 staff('g2p.program.definition','nsipa_configure',[[p],benefit,repr([('link_registry_id','like','NSIPA-PRESENTATION-')]),25000])
 for k,role in [('admin','Programme Admin'),('payment','Payment'),('finance','Finance'),('audit','Audit'),('ceo','CEO')]:call('g2p.program.definition','nsipa_assign_role',[[p],creds[k]['uid'],role])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/presentation-program.json').write_text(json.dumps({'program_id':p,'benefit_id':benefit}))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/presentation-program.json').write_text(json.dumps({'program_id':p,'benefit_id':benefit}))
 print('Actual presentation programme configured by the restricted Programme Admin account:',p)

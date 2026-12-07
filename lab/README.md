@@ -80,7 +80,7 @@ The modern registry's country labels use State/FCT and LGA. Master data contains
 From PowerShell:
 
 ```powershell
-Set-Location H:\Nigeria_Mosip\codex\openg2p-lab
+Set-Location C:\nsipa-current\lab
 .\Start-Lab.ps1
 .\Status-Lab.ps1
 ```
@@ -96,7 +96,7 @@ Stop shuts down the lab's K3s containers and Nginx while preserving databases an
 Detailed health check:
 
 ```powershell
-wsl -d Ubuntu-22.04 -u root -- python3 /mnt/h/Nigeria_Mosip/codex/openg2p-lab/smoke-check.py
+wsl -d Ubuntu-22.04 -u root -- python3 /opt/nsipa-current/lab/smoke-check.py
 ```
 
 Diagnostics:
@@ -178,7 +178,7 @@ The running interfaces now use IQS branding, with a logo from IQ Systems Solutio
 
 ## One-click Windows startup
 
-Double-click Start-IQS-Nigeria.bat on your Desktop, or Start-IQS-Lab.bat in this folder. The launcher starts Ubuntu-22.04, K3s, Nginx and the startup network repair; keeps WSL running independently of ChatGPT; waits for workload readiness and all HTTPS entry points; then opens https://openg2p.localhost/. Allow several minutes after a Windows restart and keep the launcher window open until it reports ready. It times out after 20 minutes with diagnostics if startup fails. Existing credentials and data remain valid. No administrator elevation is normally required. Closing ChatGPT or the completed launcher window does not stop the services. This is a manual launcher, not a Windows automatic-start task.
+Double-click Start-IQS-Nigeria.bat on your Desktop, or Start-IQS-Lab.bat in this folder. The launcher starts Ubuntu-22.04, K3s, Nginx and the startup network repair; keeps WSL running in the background; waits for workload readiness and all HTTPS entry points; then opens https://openg2p.localhost/. Allow several minutes after a Windows restart and keep the launcher window open until it reports ready. It times out after 20 minutes with diagnostics if startup fails. Existing credentials and data remain valid. No administrator elevation is normally required. Closing the completed launcher window does not stop the services. This is a manual launcher, not a Windows automatic-start task.
 
 The launcher was tested against the running lab: all 68 workloads and 18 entry points passed, and the browser opened successfully. A new Windows reboot was not performed for this launcher test.
 

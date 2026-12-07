@@ -9,5 +9,5 @@ a=sqlite3.connect(root/'ledger.sqlite');b=sqlite3.connect(dest/'ledger.sqlite');
 shutil.copytree(root/'receipts',dest/'receipts')
 if (root/'legacy-review').exists():shutil.copytree(root/'legacy-review',dest/'legacy-review')
 if (root/'invalid-code-review').exists():shutil.copytree(root/'invalid-code-review',dest/'invalid-code-review')
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/client-concerns/auto-sync-verification/backup-location.txt').write_text(str(dest))
+Path('/opt/nsipa-current/lab/client-concerns/auto-sync-verification/backup-location.txt').write_text(str(dest))
 print('Private synchronization backup created')

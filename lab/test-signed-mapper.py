@@ -1,5 +1,5 @@
 import sys,subprocess,json,requests,base64,datetime
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 print('Key policies:',query('mosip_keymgr',"SELECT app_id FROM keymgr.key_policy_def;"))
 def ip(service):return subprocess.check_output(['kubectl','get','svc',service,'-n','nigeria','-o','jsonpath={.spec.clusterIP}'],text=True).strip()

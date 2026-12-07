@@ -1,5 +1,5 @@
 import subprocess,xml.etree.ElementTree as E,re,time
-adb='/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/tools/platform-tools/adb.exe'; b=[adb,'-P','5038','-s','6b8f8c38']
+adb='/opt/nsipa-current/lab/field-app/android/tools/platform-tools/adb.exe'; b=[adb,'-P','5038','-s','6b8f8c38']
 def cmd(*xs):return subprocess.check_output(b+list(xs),stderr=subprocess.STDOUT,timeout=15).decode('utf8','replace')
 def tree():
  focus=cmd('shell','dumpsys','window'); assert 'org.nigeriag2p.field/org.nigeriag2p.field.MainActivity' in focus and 'mDreamingLockscreen=true' not in focus,'App not in foreground or phone locked'

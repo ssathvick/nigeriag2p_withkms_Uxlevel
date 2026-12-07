@@ -166,7 +166,7 @@ section('Remaining acceptance: device and NPC',[
 ('NPC implementation and acceptance','Pending that specification','Confirm manual verification versus API integration. If an API is required, provide its specification and a secure sandbox-access route. Provide approved valid, invalid and exception examples and name the acceptance owner. After agreement, implement and verify evidence capture, permission checks, decisions, audit history and any API failure handling. No NPC eligibility rule, issuing-authority integration or attestation flow is claimed complete today.')])
 
 story.append(PageBreak());p('Review artifacts','TitleNS')
-for title,url in [('Seven-slide presentation','https://chatgpt.com/canvas/shared/page_3f54bc37f4888191b24c4e053d9491ef'),('Canonical Android download','https://nigeriag2p.com/field-preview/android/nsipa-household-intake-v0.7.apk'),('Alternate Android download','https://g2p.wverve.in/field-preview/android/nsipa-household-intake-v0.7.apk')]:
+for title,url in [('Canonical Android download','https://nigeriag2p.com/field-preview/android/nsipa-household-intake-v0.7.apk'),('Alternate Android download','https://g2p.wverve.in/field-preview/android/nsipa-household-intake-v0.7.apk')]:
  if title=='Seven-slide presentation':p('Seven-slide presentation: Spaces page page_3f54bc37f4888191b24c4e053d9491ef (linked in the delivery message).')
  else:p('<b>'+title+'</b><br/><link href="'+url+'">'+url+'</link>')
 p('Narrated video: output/client-demo/NSIPA-offline-upload-explainer-30s.mp4. Reviewable implementation and evidence: openg2p-lab/client-concerns/ and openg2p-lab/pbms-react/verify-client-*.cjs, verify-independent-review.cjs.')

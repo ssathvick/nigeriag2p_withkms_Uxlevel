@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-out=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence')
+out=Path('/opt/nsipa-current/lab/phase1-evidence')
 run=subprocess.run(['kubectl','-n','nigeria','exec','-i','deploy/pbms-celery-worker','--','python','-'],input='from openg2p_bg_task_celery_workers.tasks.entitlement_summary_worker import entitlement_summary_worker\nentitlement_summary_worker.run(8)\n',text=True,capture_output=True,timeout=60)
 p=r.ROOT/'phase1-private-tests/household-summary.log';p.write_text(run.stdout+run.stderr);p.chmod(0o600)
 def snapshot():

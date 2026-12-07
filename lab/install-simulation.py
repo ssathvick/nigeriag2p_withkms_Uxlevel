@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 import requests
 
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+src=Path('/opt/nsipa-current/lab')
 root=Path('/opt/openg2p-lab/registration')
 backup=root/'simulation-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
 backup.mkdir(parents=True,mode=0o700)

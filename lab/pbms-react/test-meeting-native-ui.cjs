@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
 const credentials=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));
-const state=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/codex/output/ooru-meeting-audit/verification/native-workflow-state.json','utf8'));
-const out='H:/Nigeria_Mosip/codex/output/ooru-meeting-audit/verification/ui';fs.mkdirSync(out,{recursive:true});
+const state=JSON.parse(fs.readFileSync('C:/nsipa-current/output/ooru-meeting-audit/verification/native-workflow-state.json','utf8'));
+const out='C:/nsipa-current/output/ooru-meeting-audit/verification/ui';fs.mkdirSync(out,{recursive:true});
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:1050}});const page=await context.newPage();const errors=[];let checks=0;
 try{
  page.on('pageerror',e=>errors.push(e.message));await page.goto('https://g2p-register.wverve.in/en');await page.locator('#username').waitFor();await page.locator('#username').fill('aarin@gmail.com');await page.locator('#password').fill(credentials['aarin@gmail.com'].password);await page.locator('form').filter({has:page.locator('#password')}).locator('[type=submit]').click();await page.getByRole('link',{name:'Offline field capture',exact:true}).waitFor();checks++;

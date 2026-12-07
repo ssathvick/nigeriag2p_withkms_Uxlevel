@@ -41,4 +41,4 @@ with r.pg('example_bank_db','example-bank-postgresql') as c:
   cur.execute('SELECT COUNT(*),SUM(transaction_amount) FROM accounting_logs');after=cur.fetchone()
   cur.execute('SELECT account_number,book_balance FROM accounts ORDER BY account_number');after_balances=cur.fetchall()
 report={'scope':'Existing saved local-bank fictional statement callback failure and retry; no new payment','recorded_failure_status':failure,'native_retry_status':success,'no_ledger_or_balance_changes':before==after and balances==after_balances,'status':'passed' if success=='SUCCESS' and before==after and balances==after_balances else 'failed'}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-statement-recovery.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2));assert report['status']=='passed'
+Path('/opt/nsipa-current/lab/phase1-evidence/native-statement-recovery.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2));assert report['status']=='passed'

@@ -91,7 +91,7 @@ if '# IQS per-application household scope' not in t:
  if marker not in t:raise RuntimeError('Unsupported worker source; scope marker not found')
  t=t.replace(marker,scope+marker)
 files[taskpath]=t
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab');from labdb import query
+sys.path.insert(0,'/opt/nsipa-current/lab');from labdb import query
 # The summary table uses the same base schema and dedicated household statistics.
 sql='CREATE TABLE IF NOT EXISTS beneficiary_list_summary_household (LIKE beneficiary_list_summary_farmer INCLUDING DEFAULTS INCLUDING CONSTRAINTS INCLUDING INDEXES);'
 for suffix in ['q1','q2','q3','mean','units']:

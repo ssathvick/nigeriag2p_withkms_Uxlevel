@@ -1,5 +1,5 @@
 const fs=require('fs');
-const out='H:/Nigeria_Mosip/codex/NSIPA-Identity';
+const out=__dirname;
 const green='#006B45', dark='#123E31', gold='#D5A63C';
 function mark(c=green,g=gold){return `<g id="Shared-Progress-Emblem"><path fill="${c}" d="M30 112 C30 187 76 239 150 270 C224 239 270 187 270 112 L239 130 C234 180 202 213 150 239 C98 213 66 180 61 130 Z"/><circle fill="${g}" cx="150" cy="49" r="21"/><circle fill="${c}" cx="86" cy="80" r="17"/><circle fill="${c}" cx="214" cy="80" r="17"/><path fill="${c}" d="M70 111 C93 113 115 124 135 144 L135 207 L108 192 L108 151 C89 143 75 129 70 111 Z"/><path fill="${c}" d="M230 111 C207 113 185 124 165 144 L165 207 L192 192 L192 151 C211 143 225 129 230 111 Z"/><path fill="${g}" d="M98 98 C117 98 134 105 150 119 C166 105 183 98 202 98 C192 120 177 132 164 139 L164 211 L150 219 L136 211 L136 139 C123 132 108 120 98 98 Z"/></g>`;}
 function type(x,y,size,str,c=dark,weight=400,ls=0){return `<text x="${x}" y="${y}" fill="${c}" font-family="Arial" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}">${str}</text>`;}

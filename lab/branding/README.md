@@ -13,7 +13,7 @@ Build from `openg2p-lab/persona-ui` with `node build.cjs` after changing React s
 In Ubuntu-22.04 as root:
 
 ```
-python3 /mnt/h/Nigeria_Mosip/codex/openg2p-lab/deploy_supplied_logo.py
+python3 /opt/nsipa-current/lab/deploy_supplied_logo.py
 ```
 
 Before deployment, build both `persona-ui` and `pbms-react` with `node build.cjs`. To adopt a new supplied SVG, run `node prepare-replacement-logo.cjs` in `pbms-react`, then `prepare_app_logo.py` in WSL. Deployment backs up changed files and the three native Odoo company logos under `/opt/openg2p-lab/logo-replacement-backups/`. It preserves current gateway/theme fixes and changes only logo assets, related sizing, explicit placeholder marks and company-logo fields. Verification covers 39 same-origin assets across 13 services and eight browser screens, including desktop/mobile MBR, staff sign-in, PBMS, the service hub, staff workspace, public atlas and Jos pilot. Results and screenshots are in `../../output/logo-replacement/`.

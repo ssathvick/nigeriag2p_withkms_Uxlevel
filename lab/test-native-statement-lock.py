@@ -22,4 +22,4 @@ print('PHASE1_CONCURRENT_RECEIPT_SKIPPED')
   finally:cur.execute('SELECT pg_advisory_unlock(hashtextextended(%s,0))',('phase1-mt940:'+sid,))
   cur.execute('SELECT COUNT(*) FROM disbursement_recons');after=cur.fetchone()[0]
 report={'scope':'Installed native worker and actual PostgreSQL per-statement concurrency lock','another_connection_rejected':True,'reconciliation_count_preserved':before==after,'status':'passed' if before==after else 'failed','limitation':'A completed fixture; large pending-statement failure recovery remains to be workload tested.'}
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-statement-lock.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+Path('/opt/nsipa-current/lab/phase1-evidence/native-statement-lock.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

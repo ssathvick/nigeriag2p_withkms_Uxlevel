@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert/strict');
-const out='H:/Nigeria_Mosip/codex/output/registry-dashboard-verification';fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/registry-dashboard-verification';fs.mkdirSync(out,{recursive:true});
 const creds=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));
 const roles=[['field-agent','abuchi@gmail.com'],['approver-1','abutu@gmail.com'],['approver-2','adaku@gmail.com'],['admin','admin@openg2p.org'],['registration-officer','aarin@gmail.com']];
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});const report={status:'running',roles:[],errors:[]};try{

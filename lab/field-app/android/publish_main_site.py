@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,hashlib,re
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/persona-ui/dist/site.js'); dest=Path('/opt/openg2p-lab/branding/site.js')
+src=Path('/opt/nsipa-current/lab/persona-ui/dist/site.js'); dest=Path('/opt/openg2p-lab/branding/site.js')
 shutil.copy2(dest, dest.with_name('site.js.before-field-mobile'))
 shutil.copy2(src,dest)
 digest=hashlib.sha256(src.read_bytes()).hexdigest()[:12]

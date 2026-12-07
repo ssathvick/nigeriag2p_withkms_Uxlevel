@@ -1,6 +1,6 @@
 from pathlib import Path
 import datetime,json,secrets,shutil,sqlite3,subprocess
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/beneficiary-extra');root=Path('/opt/openg2p-lab/beneficiary-extra');root.mkdir(exist_ok=True)
+src=Path('/opt/nsipa-current/lab/beneficiary-extra');root=Path('/opt/openg2p-lab/beneficiary-extra');root.mkdir(exist_ok=True)
 stamp=datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup=root/'backups'/stamp;backup.mkdir(parents=True)
 nginx=Path('/etc/nginx/sites-available/iqs-wverve');snippet=Path('/etc/nginx/snippets/iqs-brand.conf');dedicated=Path('/etc/nginx/conf.d/beneficiary-extra.conf')
 paths=[nginx,snippet,dedicated,root/'server.py',root/'config.json',Path('/etc/systemd/system/iqs-beneficiary-extra.service')]

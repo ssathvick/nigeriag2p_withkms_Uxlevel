@@ -94,13 +94,13 @@ Diagnostics, run inside Ubuntu as root:
   curl https://nigeriag2p.com/registration/health
 
 Private backup:
-  python3 /mnt/h/Nigeria_Mosip/codex/openg2p-lab/backup-lab.py
+  python3 /opt/nsipa-current/lab/backup-lab.py
 Backups now include a consistent SQLite intake snapshot, source/templates,
 private configuration, adapter files, Kubernetes configuration and systemd units.
 Keep these backups private. A complete clean-machine restore has not been tested.
 
 FILES
-Windows source: H:\Nigeria_Mosip\codex\openg2p-lab
+Windows source: C:\nsipa-current\lab
   registration_app.py and registration-ui
   install-household-adapter.py
   install-registration-integration.py

@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,datetime,hashlib,shutil,subprocess
 import requests
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');base=Path('/opt/openg2p-lab')
+src=Path('/opt/nsipa-current/lab');base=Path('/opt/openg2p-lab')
 subprocess.run(['/opt/openg2p-lab/registration-venv/bin/python',str(src/'test-territory-data.py')],check=True)
 backup=base/'registration/territory-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 version=hashlib.sha256((src/'persona-ui/dist/territories.js').read_bytes()+(src/'persona-ui/dist/territories.css').read_bytes()+(src/'territory-data/public/data.json').read_bytes()).hexdigest()[:12]

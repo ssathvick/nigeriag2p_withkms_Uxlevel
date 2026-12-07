@@ -1,7 +1,7 @@
 import sys,json
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 import jos_connected as j
 j.init(r)
 if sys.argv[1]=='prepare':print('Native Jos programme ID:',j.prepare(r))

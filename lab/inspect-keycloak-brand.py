@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/brand-native-apps.py').read().split("for name,db in")[0])
+exec(open('/opt/nsipa-current/lab/brand-native-apps.py').read().split("for name,db in")[0])
 url=service('commons-keycloak')
 r=requests.post(url+'/realms/master/protocol/openid-connect/token',data={'client_id':'admin-cli','grant_type':'password','username':'admin','password':password},timeout=20);r.raise_for_status()
 s=requests.Session();s.headers['Authorization']='Bearer '+r.json()['access_token']

@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const fs=require('fs');const assert=require('assert/strict');
 const credentials=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));
-const output='H:/Nigeria_Mosip/codex/output/native-registry-account-verification';fs.mkdirSync(output,{recursive:true});
+const output='C:/nsipa-current/output/native-registry-account-verification';fs.mkdirSync(output,{recursive:true});
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});const results=[];
  try{for(const [email,config] of Object.entries(credentials)){

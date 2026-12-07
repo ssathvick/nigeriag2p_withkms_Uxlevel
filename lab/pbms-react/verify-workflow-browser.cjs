@@ -7,7 +7,7 @@ function pdf(){const parts=['%PDF-1.4\n'];const objects=['<< /Type /Catalog /Pag
 const browser=await chromium.launch({headless:true,channel:'msedge'});const results=[];
 try{for(const fixture of fixtures){
  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
- const cookies=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/verify-api.py','--browser-session','--host',fixture.host],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+ const cookies=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/opt/nsipa-current/lab/pbms-react/verify-api.py','--browser-session','--host',fixture.host],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
  await context.addCookies(cookies);const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const base='https://'+fixture.host;await page.goto(base+'/pbms-ui/#approvals?program_id='+fixture.program_id);
  async function api(path,body={}){return page.evaluate(async({path,body})=>{const r=await fetch('/pbms-ui-api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return{status:r.status,data:await r.json()};},{path,body});}

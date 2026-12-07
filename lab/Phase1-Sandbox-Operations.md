@@ -45,8 +45,8 @@ inputs. A 48-hour offline result requires an actual duration test on devices.
 Run in PowerShell:
 
 ```powershell
-wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /mnt/h/Nigeria_Mosip/codex/openg2p-lab/run-phase1-checks.py
-wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /mnt/h/Nigeria_Mosip/codex/openg2p-lab/verify-phase1-native.py
+wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /opt/nsipa-current/lab/run-phase1-checks.py
+wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /opt/nsipa-current/lab/verify-phase1-native.py
 ```
 
 The first runner tests temporary isolated databases; it does not reset live

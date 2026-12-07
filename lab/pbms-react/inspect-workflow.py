@@ -1,5 +1,5 @@
 import json,pathlib
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 rows=call('g2p.beneficiary.list','search_read',[[['list_workflow_status','=','approved_for_disbursement']]],{'fields':['id','mnemonic','disbursement_batch_creation_status'],'limit':5})
 print(rows)
 for row in rows:

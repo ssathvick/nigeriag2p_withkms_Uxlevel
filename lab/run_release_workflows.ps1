@@ -1,11 +1,11 @@
 $ErrorActionPreference='Stop'
 function Check($phase,$kind,$name){
- wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /mnt/h/Nigeria_Mosip/codex/openg2p-lab/test_release_workflows.py $phase $kind $name
+ wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /opt/nsipa-current/lab/test_release_workflows.py $phase $kind $name
  if($LASTEXITCODE -ne 0){throw "Workflow check failed: $kind $name $phase"}
 }
 function Ui($phase,$kind,$name=''){
  $script=if($name){if($kind -eq 'household'){'rerun-test-household-change-branches.cjs'}else{'rerun-test-individual-change-branches.cjs'}}else{if($kind -eq 'household'){'rerun-test-mobile-dispositions.cjs'}else{'rerun-test-individual-dispositions.cjs'}}
- $env:REGISTRY_TEST_OUT="H:/Nigeria_Mosip/codex/output/release-workflow-verification/$kind"
+ $env:REGISTRY_TEST_OUT="C:/nsipa-current/output/release-workflow-verification/$kind"
  node (Join-Path $PSScriptRoot "pbms-react/$script") $phase $name
  if($LASTEXITCODE -ne 0){throw "UI check failed: $kind $name $phase"}
 }

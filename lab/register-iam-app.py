@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/repair-keycloak.py').read())
+exec(open('/opt/nsipa-current/lab/repair-keycloak.py').read())
 client_id='register-staff-portal'
 client=session.get(realm+'/clients',params={'clientId':client_id}).json()[0]
 secret=session.get(realm+'/clients/'+client['id']+'/client-secret').json()['value']
@@ -9,4 +9,4 @@ iam_ip=subprocess.check_output(['kubectl','get','svc','commons-services-iam-staf
 res=requests.post('http://'+iam_ip+'/user-access/staff_portal_applications',headers={'Authorization':'Bearer '+r.json()['access_token']},json=json.loads(template),timeout=45)
 print('Registry IAM registration',res.status_code,res.text[:500]);res.raise_for_status()
 # Regenerate Keycloak roles and administrator mappings after IAM self-registration.
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/finish-access.py').read())
+exec(open('/opt/nsipa-current/lab/finish-access.py').read())

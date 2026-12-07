@@ -16,7 +16,7 @@ print(base64.b64encode(b.getvalue()).decode())
 encoded=subprocess.check_output(['kubectl','-n','nigeria','exec','-i','deploy/openg2p-g2p-bridge-example-bank-celery','--','python','-'],input=script,text=True,stderr=subprocess.DEVNULL).strip()
 if len(encoded)>900000:raise RuntimeError('Dependency bundle exceeds bounded ConfigMap size.')
 bundle=base64.b64decode(encoded)
-root=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/compatibility');root.mkdir(exist_ok=True)
+root=Path('/opt/nsipa-current/lab/compatibility');root.mkdir(exist_ok=True)
 (root/'bank-api-redis-6.2.0.zip').write_bytes(bundle)
 name='openg2p-g2p-bridge-example-bank-api'
 deploy=json.loads(subprocess.check_output(['kubectl','-n','nigeria','get','deploy',name,'-o','json']))

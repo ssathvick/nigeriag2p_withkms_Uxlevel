@@ -1,7 +1,7 @@
 """Add geographic catalogue/views and intake capture, preserving existing workflow states."""
 from pathlib import Path
 import datetime,shutil,sqlite3,subprocess,json,base64,os,sys
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');sys.path.insert(0,str(src));from labdb import query
+src=Path('/opt/nsipa-current/lab');sys.path.insert(0,str(src));from labdb import query
 root=Path('/opt/openg2p-lab/registration');backup=root/'geography-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 shutil.copytree(root/'templates',backup/'templates');shutil.copytree(root/'static',backup/'static')
 for name in ['registration_app.py','registration_workspaces.py','nigeria_geography.py','nigeria-geography.json']:

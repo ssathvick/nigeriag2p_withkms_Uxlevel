@@ -10,7 +10,7 @@ const resolve=require('../knowledge/context.js').resolve;
   const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('https://'+host+'/');await page.locator('#ng-km-launcher').click();await page.locator('#ng-km-panel h3').waitFor();
   assert.equal(await page.locator('#ng-km-panel h3').first().innerText(),'Sign in');await page.locator('.ng-km-close').click();
-  const cookies=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/verify-api.py','--browser-session','--host',host],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));await context.addCookies(cookies);await page.reload();await page.locator('.sidebar nav a').first().waitFor();
+  const cookies=JSON.parse(execFileSync('wsl',['-d','Ubuntu-22.04','-u','root','--','python3','/opt/nsipa-current/lab/pbms-react/verify-api.py','--browser-session','--host',host],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));await context.addCookies(cookies);await page.reload();await page.locator('.sidebar nav a').first().waitFor();
   const links=await page.locator('.sidebar nav a').evaluateAll(es=>es.map(e=>({hash:e.getAttribute('href'),label:e.textContent.slice(1)})));
   assert.equal(links.length,21);for(const link of links){
    await page.locator('.sidebar nav a[href="'+link.hash+'"]').click();await page.locator('.table-wrap[aria-busy="false"]').waitFor();

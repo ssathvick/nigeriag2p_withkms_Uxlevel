@@ -3,7 +3,7 @@ import json,shutil,sys
 from pathlib import Path
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-source=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence');target=r.ROOT/'phase1-evidence';target.mkdir(mode=0o700,exist_ok=True)
+source=Path('/opt/nsipa-current/lab/phase1-evidence');target=r.ROOT/'phase1-evidence';target.mkdir(mode=0o700,exist_ok=True)
 latest=sorted(source.glob('*-results.json'))[-1];shutil.copy2(latest,target/'automated-tests.json')
 for name in ['native-registration-uat','native-reconciliation-uat','native-household-payment','native-mapper-guard-tests','capacity-agents','capacity-native-registry','public-security-performance','browser-readiness','native-programme-concurrency','native-bank-replay','native-statement-recovery','native-statement-backlog']:
  p=source/(name+'.json')

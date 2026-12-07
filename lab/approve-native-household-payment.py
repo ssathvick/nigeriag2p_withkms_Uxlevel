@@ -4,7 +4,7 @@ from pathlib import Path
 import requests
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-job=json.loads(Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-household-payment.json').read_text())
+job=json.loads(Path('/opt/nsipa-current/lab/phase1-evidence/native-household-payment.json').read_text())
 assert job['status']=='passed_calculation' and job['actual_entitlement_ngn']==25000 and job['household_reference'].startswith('IQS-REG-HH-')
 account='LAB-HH-000001';now=dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00','Z')
 with r.pg('example_bank_db','example-bank-postgresql') as c:

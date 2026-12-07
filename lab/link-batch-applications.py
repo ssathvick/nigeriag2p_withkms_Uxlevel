@@ -1,5 +1,5 @@
 import pathlib,json
-source=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/seed-platform-batch.py').read_text()
+source=pathlib.Path('/opt/nsipa-current/lab/seed-platform-batch.py').read_text()
 exec(source.split("query('register','BEGIN;")[0])
 portal=Odoo('portal-backend-odoo','portalpbmsdb')
 partners=portal.call('res.partner','search',[[['ref','like',tag+'-I-%']]])

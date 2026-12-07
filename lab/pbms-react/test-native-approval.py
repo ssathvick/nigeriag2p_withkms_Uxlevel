@@ -1,5 +1,5 @@
 import os,pathlib,time,datetime,json,base64,secrets,xmlrpc.client
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
 checks=[]
 def ok(name):checks.append(name);print('PASS',name,flush=True)
 def denied(fn,name):
@@ -64,7 +64,7 @@ row=call('g2p.beneficiary.list','nsipa_details',[[dl]]);assert row['list']['nsip
 ok('independent sequential approval, rejection, correction and revision history')
 result=call('g2p.beneficiary.list','nsipa_export',[[dl]])
 raw=base64.b64decode(result['data']);assert raw.startswith(bytes.fromhex('d0cf11e0a1b11ae1'))
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/native-approval.xls').write_bytes(raw)
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/native-approval.xls').write_bytes(raw)
 ok('native binary XLS export after three approvals')
 denied(lambda:fin('g2p.beneficiary.list','nsipa_export',[[dl]]),'approver cannot perform Programme Admin export')
 denied(lambda:call('g2p.beneficiary.list','nsipa_correct',[[dl],line,1,True,'tamper']),'verified beneficiary list is immutable')
@@ -74,5 +74,5 @@ ok('CEO approval alone waits for explicit Payment submission')
 # Pause fixtures and remove temporary test-account access after checks.
 for u in users.values():call('res.users','write',[[u['id']],{'active':False}])
 call('g2p.program.definition','write',[[program],{'program_status':'PAUSED'}])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/native-approval-results.json').write_text(json.dumps({'status':'passed','checks':checks,'program_id':program,'enrollment_list_id':el,'disbursement_list_id':dl},indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/native-approval-results.json').write_text(json.dumps({'status':'passed','checks':checks,'program_id':program,'enrollment_list_id':el,'disbursement_list_id':dl},indent=2))
 print('ALL NATIVE APPROVAL TESTS PASSED')

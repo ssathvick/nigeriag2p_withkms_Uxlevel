@@ -1,5 +1,5 @@
 import subprocess,json,base64,os,pathlib,datetime,sqlite3,tarfile,time,traceback,hashlib
-meta=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/tmp/current-private-backup.json').read_text(encoding='utf-8-sig'));stamp=meta['stamp']
+meta=json.loads(pathlib.Path('/opt/nsipa-current/source-output/tmp/current-private-backup.json').read_text(encoding='utf-8-sig'));stamp=meta['stamp']
 root=pathlib.Path('/opt/openg2p-private-backups')/stamp;root.mkdir(parents=True,mode=0o700,exist_ok=True);os.umask(0o077)
 def run(cmd,**kw):return subprocess.run(cmd,check=True,capture_output=True,**kw)
 def k(*args,**kw):return run(['kubectl',*args],**kw)

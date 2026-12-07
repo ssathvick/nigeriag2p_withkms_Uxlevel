@@ -15,4 +15,4 @@ with r.pg('example_bank_db','example-bank-postgresql') as c:
  with c.cursor() as cur:
   cur.execute('SELECT payment_status,batching_request_status,COUNT(*) FROM initiate_payment_batch_requests GROUP BY payment_status,batching_request_status');report['example_bank_batches']=[list(x) for x in cur.fetchall()]
   cur.execute('SELECT COUNT(*) FROM initiate_payment_requests');report['example_bank_instructions']=cur.fetchone()[0]
-path=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-payment-state.json');path.write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+path=Path('/opt/nsipa-current/lab/phase1-evidence/native-payment-state.json');path.write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

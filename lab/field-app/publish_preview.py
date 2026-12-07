@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,requests
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app')
+src=Path('/opt/nsipa-current/lab/field-app')
 for name in ['public-home','home']:
  p=Path('/opt/openg2p-lab')/name/'field-preview';p.mkdir(exist_ok=True)
  for f in ['index.html','splash.png','preview.css','preview.js','sw.js','manifest.webmanifest','nsipa-logo.png','apple-touch-icon.png','icon-512.png','nsipa-field-demo.xlsx','nsipa-field-demo.xml']:

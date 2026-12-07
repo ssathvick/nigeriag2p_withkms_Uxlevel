@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
-p=Path('/mnt/h/Nigeria_Mosip/codex/output/ooru-meeting-audit/household-detail')
+p=Path('/opt/nsipa-current/source-output/output/ooru-meeting-audit/household-detail')
 for prefix in ['online','offline']:
  files=sorted(p.glob(prefix+'-*.jpg'))
  for start in range(0,len(files),8):

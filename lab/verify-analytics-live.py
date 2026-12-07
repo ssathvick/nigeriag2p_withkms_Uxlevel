@@ -16,7 +16,7 @@ with r.app.test_request_context('/registration/analytics'):
  html=r.app.view_functions['analytics.dashboard']()
  css=(r.ROOT/'static/style.css').read_text()
  html=html.replace('<link rel="stylesheet" href="/registration/static/style.css">','<style>'+css+'</style>')
- output=Path('/mnt/h/Nigeria_Mosip/codex/outputs/analytics-client-guide/installed-analytics-preview.html')
+ output=Path('/opt/nsipa-current/source-output/outputs/analytics-client-guide/installed-analytics-preview.html')
  output.write_text(html)
  print('Native counts reconciled. Backend sources healthy:',len(report['sources']))
 for name,connection in cfg['sources'].items():

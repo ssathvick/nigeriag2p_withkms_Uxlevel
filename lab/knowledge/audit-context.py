@@ -1,5 +1,5 @@
 import collections,json,pathlib,re,sqlite3,requests
-root=pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/knowledge')
+root=pathlib.Path('/opt/nsipa-current/lab/knowledge')
 db=sqlite3.connect('/opt/openg2p-lab/registration/intake.sqlite');db.row_factory=sqlite3.Row
 rows=[dict(r) for r in db.execute('SELECT id,slug,module,stage,audience,published,published_version,draft,version,status FROM km_articles')]
 (root/'context-audit-before.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))

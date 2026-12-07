@@ -1,5 +1,5 @@
 const{chromium}=require('playwright'),fs=require('fs');
-const out='H:/Nigeria_Mosip/codex/output/'+(process.env.AUDIT_OUT||'registry-layout-audit');fs.mkdirSync(out,{recursive:true});
+const out='C:/nsipa-current/output/'+(process.env.AUDIT_OUT||'registry-layout-audit');fs.mkdirSync(out,{recursive:true});
 const creds=JSON.parse(fs.readFileSync('H:/Nigeria_Mosip/Credentials/mbr_demo_credentials.json','utf8'));
 (async()=>{const b=await chromium.launch({channel:'msedge',headless:true});const checks=[],errors=[];try{
 for(const email of (process.env.AUDIT_ROLES?process.env.AUDIT_ROLES.split(','):['aarin@gmail.com','abutu@gmail.com','adaku@gmail.com'])){const context=await b.newContext({ignoreHTTPSErrors:true,viewport:{width:1440,height:1000}});const p=await context.newPage();p.on('pageerror',e=>errors.push({email,message:e.message}));await p.goto('https://g2p-register.wverve.in/en');await p.locator('#username').fill(email);await p.locator('#password').fill(creds[email].password);await p.locator('form').filter({has:p.locator('#password')}).locator('[type=submit]').click();await p.waitForURL('**/en**');const routes=email==='aarin@gmail.com'?['/register/household','/register/individual','/intake-form/household','/intake-form/individual','/change-request']:['/tasks/intake-form','/tasks/change-request'];

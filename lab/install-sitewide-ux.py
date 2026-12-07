@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,subprocess,datetime,os
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab');branding=root/'branding';snippet=Path('/etc/nginx/snippets/iqs-brand.conf');backup=root/'sitewide-ux-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab');branding=root/'branding';snippet=Path('/etc/nginx/snippets/iqs-brand.conf');backup=root/'sitewide-ux-backups'/datetime.datetime.now().strftime('%Y%m%d-%H%M%S');backup.mkdir(parents=True,mode=0o700)
 targets=[snippet,root/'public-home/index.html',root/'home/index.html',branding/'iqs-brand.js',branding/'site.js',branding/'site.css',branding/'site-shell.js',branding/'site-shell.css']
 manifest=[]
 for i,target in enumerate(targets):

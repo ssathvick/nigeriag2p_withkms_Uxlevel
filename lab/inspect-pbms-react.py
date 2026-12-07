@@ -10,5 +10,5 @@ models = call('ir.model', 'search_read', [[['model','like','g2p.%']]], {'fields'
 views = call('ir.ui.view','search_read',[[['model','like','g2p.%'],['type','in',['form','tree']]]],{'fields':['model','type','arch_db','inherit_id']})
 actions = call('ir.actions.act_window','search_read',[[['res_model','like','g2p.%']]],{'fields':['name','res_model','domain','context']})
 out = {'models':models,'views':views,'actions':actions}
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-inventory.json').write_text(json.dumps(out, indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-inventory.json').write_text(json.dumps(out, indent=2))
 print(json.dumps({'models':models,'actions':actions},indent=2))

@@ -1,6 +1,6 @@
 from pathlib import Path
 import requests,json,concurrent.futures,subprocess
-root=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/territory-data/raw');root.mkdir(parents=True,exist_ok=True)
+root=Path('/opt/nsipa-current/lab/territory-data/raw');root.mkdir(parents=True,exist_ok=True)
 urls={'mpi.pdf':'https://nigerianstat.gov.ng/pdfuploads/NIGERIA%20MULTIDIMENSIONAL%20POVERTY%20INDEX%20SURVEY%20RESULTS%202022.pdf','projects.pdf':'https://budgit.org/wp-content/uploads/2023/06/FG-2023-Project-.pdf'}
 from territory_economy import URL as ECONOMY_URL
 urls['worldbank-ndu-2025.pdf']=ECONOMY_URL

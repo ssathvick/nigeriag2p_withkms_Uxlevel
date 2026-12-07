@@ -1,7 +1,7 @@
 """Deploy only the reviewed KMS and workspace changes, with private rollback files."""
 from pathlib import Path
 import shutil,hashlib,datetime,json,subprocess,time,sqlite3,requests
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration')
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration')
 baseline={'knowledge_management.py':'b05eaac55c805f3ad438b3d790b26a67547284df38560a9ac62b2e50d21ae712','local_ai.py':'0d65a68e6f7b3c1f3c2b159c241eecd65aa433e085e6d27fb49f15570a67e7ba'}
 digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 for name,h in baseline.items():

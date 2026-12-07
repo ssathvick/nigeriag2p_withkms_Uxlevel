@@ -1,4 +1,4 @@
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-batch-models.py').read().split('for svc,db,models')[0])
+exec(open('/opt/nsipa-current/lab/inspect-batch-models.py').read().split('for svc,db,models')[0])
 import requests
 for svc,key in [('commons-services-pm-staff-portal-api','pm'),]:
  ip=subprocess.check_output(['kubectl','get','svc',svc,'-n','nigeria','-o','jsonpath={.spec.clusterIP}'],text=True).strip()

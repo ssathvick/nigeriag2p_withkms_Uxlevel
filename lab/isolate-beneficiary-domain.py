@@ -18,7 +18,7 @@ tls=pathlib.Path('/opt/openg2p-lab/tls');(tls/'extensions').write_text('subjectA
 subprocess.run(['openssl','x509','-req','-in',str(tls/'server.csr'),'-CA',str(tls/'ca.crt'),'-CAkey',str(tls/'ca.key'),'-CAcreateserial','-out',str(tls/'server.crt'),'-days','825','-extfile',str(tls/'extensions')],check=True,stderr=subprocess.DEVNULL)
 p=pathlib.Path('/etc/nginx/sites-available/openg2p-lab');text=p.read_text();text=text.replace('server_name *.openg2p.localhost;','server_name *.openg2p.localhost '+new+';');p.write_text(text)
 subprocess.run(['nginx','-t'],check=True);subprocess.run(['systemctl','reload','nginx'],check=True)
-exec(open('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/bootstrap-portal.py').read().split("call('ir.module.module','update_list'")[0])
+exec(open('/opt/nsipa-current/lab/bootstrap-portal.py').read().split("call('ir.module.module','update_list'")[0])
 providers=call('auth.oauth.provider','search_read',[[['name','=','Local UX Demo Login']]])
 for provider in providers:
  changes={k:v.replace(old,new) for k,v in provider.items() if isinstance(v,str) and old in v};call('auth.oauth.provider','write',[[provider['id']],changes])

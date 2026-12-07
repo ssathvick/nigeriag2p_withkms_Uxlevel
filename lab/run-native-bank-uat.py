@@ -45,5 +45,5 @@ log=private/('native-bank-'+stage+'.log');log.write_text(run.stdout+run.stderr);
 result={'stage':stage,'scope':'Local Example Bank and six existing fictional records only','worker_returned':run.returncode==0,'checked_at_utc':dt.datetime.now(dt.timezone.utc).isoformat()}
 suffix='-household' if '--household' in sys.argv else ''
 result['scope']='One enrolled fictional household; installed local Example Bank only' if suffix else result['scope']
-Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/native-bank-'+stage+suffix+'.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+Path('/opt/nsipa-current/lab/phase1-evidence/native-bank-'+stage+suffix+'.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
 sys.exit(run.returncode)

@@ -20,12 +20,12 @@ for attempt in range(60):
 else:raise RuntimeError('K3s did not start')
 for attempt in range(30):
  subprocess.run(['kubectl','-n','istio-system','rollout','status','deploy/istiod','--timeout=20s'],capture_output=True)
- r=subprocess.run(['python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/repair-local-network.py'],capture_output=True)
+ r=subprocess.run(['python3','/opt/nsipa-current/lab/repair-local-network.py'],capture_output=True)
  if r.returncode==0:break
  time.sleep(5)
 else:raise RuntimeError('Local network refresh failed after startup retries')
 for attempt in range(30):
- r=subprocess.run(['python3','/mnt/h/Nigeria_Mosip/codex/openg2p-lab/sync-supporting-db-passwords.py'],capture_output=True)
+ r=subprocess.run(['python3','/opt/nsipa-current/lab/sync-supporting-db-passwords.py'],capture_output=True)
  if r.returncode==0:break
  time.sleep(5)
 else:raise RuntimeError('Supporting database credential synchronization failed')

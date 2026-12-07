@@ -8,7 +8,7 @@ p=argparse.ArgumentParser();p.add_argument('--target',type=int,default=1000000);
 assert 1<=args.target<=38000000 and 1<=args.budget_gib<=40
 schema='phase1_capacity_'+uuid.uuid4().hex[:12]
 report={'scope':'Native PostgreSQL registry table and index clone in an isolated private schema','required_target':38000000,'requested_records':args.target,'resource_budget_gib':args.budget_gib,'schema':schema,'started_at_utc':r.stamp(),'samples':[],'limitations':['SQL storage/index workload, not an application API or biometric de-duplication certificate']}
-output=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence/capacity-native-registry.json')
+output=Path('/opt/nsipa-current/lab/phase1-evidence/capacity-native-registry.json')
 c=r.pg('register');c.autocommit=True
 with c.cursor() as cur:
  cur.execute("SET statement_timeout='120s'")

@@ -9,7 +9,7 @@ assert points['metadata']['households_total']==58
 assert points['metadata']['households_missing_coordinates']==0 and len(points['features'])==58
 assert points['metadata']['demo_coordinate_count']==58
 assert all(f['properties']['coordinate_is_demo'] and not f['properties']['coordinate_verified'] for f in points['features'])
-out=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/geography')
+out=Path('/opt/nsipa-current/lab/geography')
 with (out/'NigeriaG2P-Record-Counts-by-Location.csv').open('w',newline='') as f:
  writer=csv.DictWriter(f,fieldnames=list(report['counts'][0]));writer.writeheader();writer.writerows(report['counts'])
 (out/'live-data-verification.json').write_text(json.dumps({'totals':report['totals'],'all_records_zone_state_resolved':True,'household_location_coverage':points['metadata']},indent=2))

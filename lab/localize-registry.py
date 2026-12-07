@@ -1,5 +1,5 @@
 import subprocess,pathlib,json,sys,importlib.util
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 code=subprocess.check_output(['kubectl','exec','-n','nigeria','seed-inspect','--','cat','/seed/sync_geo_widgets.py'],text=True)
 # Reuse the upstream traversal function; database writes are scoped to our lab metadata.

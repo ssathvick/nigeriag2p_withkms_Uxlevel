@@ -31,4 +31,4 @@ with r.pg('bridge_db') as c:
   cur.execute('SELECT statement_process_status FROM account_statements WHERE statement_id=%s',(first['bridge'][0]['reconciliations'][0]['statement_id'],));assert cur.fetchone()[0]=='PROCESSED'
 j.routing_guard(r);j.publish(r,data)
 report={'checked_at':r.stamp(),'status':'passed','synthetic':True,'real_money':False,'cohort':3,'completed':1,'approval_pending':1,'untouched_intake':1,'native_program_id':41,'native_list_id':10,'bank_credit_ngn':25000,'treasury_balance_ngn':975000,'statement_id':first['bridge'][0]['reconciliations'][0]['statement_id'],'duplicate_dispatch_preserved_bank_records':True,'unapproved_dispatch_blocked':True,'approval_amount_mismatch_blocked':True,'one_household_per_active_calculation':True,'superseded_unsent_list':12,'corrected_scoped_list':13,'limitations':data['limitations']}
-out=Path('/mnt/h/Nigeria_Mosip/codex/outputs/jos-cct');(out/'native-verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+out=Path('/opt/nsipa-current/source-output/outputs/jos-cct');(out/'native-verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))

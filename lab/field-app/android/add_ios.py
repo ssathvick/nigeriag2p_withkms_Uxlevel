@@ -1,7 +1,7 @@
 from pathlib import Path
 from PIL import Image
 import json, shutil
-base=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab'); app=base/'field-app'; android=app/'android'
+base=Path('/opt/nsipa-current/lab'); app=base/'field-app'; android=app/'android'
 logo=Image.open(base/'branding/nsipa-logo.png').convert('RGBA');logo.save(app/'nsipa-logo.png')
 symbol=logo.crop((60,50,390,390));bg=Image.new('RGBA',(512,512),'white');symbol.thumbnail((390,390));bg.alpha_composite(symbol,((512-symbol.width)//2,(512-symbol.height)//2));bg.convert('RGB').resize((180,180),Image.LANCZOS).save(app/'apple-touch-icon.png');bg.save(app/'icon-512.png')
 p=app/'index.html';s=p.read_text(encoding='utf8');s=s.replace('<link rel="stylesheet" href="./preview.css">','<link rel="stylesheet" href="./preview.css?v=5"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NSIPA Field">');s=s.replace('<strong>◈ NSIPA FIELD</strong>','<img src="./nsipa-logo.png" alt="NSIPA National Social Investment Programmes Agency">');p.write_text(s,encoding='utf8')

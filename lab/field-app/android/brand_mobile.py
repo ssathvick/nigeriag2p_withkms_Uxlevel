@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java');s=p.read_text(encoding='utf8')
+p=Path('/opt/nsipa-current/lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java');s=p.read_text(encoding='utf8')
 s=s.replace('import android.location.*;', 'import android.graphics.Typeface;import android.graphics.drawable.GradientDrawable;import android.location.*;')
 a=s.index(' TextView text(');b=s.index(' void home()',a)
 s=s[:a]+''' int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
@@ -10,5 +10,5 @@ s=s[:a]+''' int dp(float n){return Math.round(n*getResources().getDisplayMetrics
 '''+s[b:]
 s=s.replace('b.setTextSize(10);tabs.addView(b,new LinearLayout.LayoutParams(0,-2,1));', 'b.setTextSize(11);b.setPadding(0,0,0,0);b.setMinWidth(0);b.setMinHeight(dp(44));b.setTextColor(section.equals(name)?Color.WHITE:Color.rgb(40,91,72));b.setBackground(surface(section.equals(name)?Color.rgb(20,108,85):Color.rgb(237,245,237),0,6));LinearLayout.LayoutParams tabp=new LinearLayout.LayoutParams(0,dp(44),1);tabp.setMargins(dp(2),0,dp(2),0);tabs.addView(b,tabp);')
 p.write_text(s,encoding='utf8')
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/AndroidManifest.xml');s=p.read_text().replace('android:versionCode="3" android:versionName="0.3-demo"','android:versionCode="4" android:versionName="0.4-demo"');p.write_text(s)
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/build.sh');s=p.read_text();s=s.replace('mkdir -p build/classes','mkdir -p build/classes build/gen');s=s.replace('-A assets -I "$ANDROID" -F build/unsigned.apk','-A assets -I "$ANDROID" -F build/unsigned.apk -J build/gen');s=s.replace('src/org/nigeriag2p/field/*.java\njar', 'src/org/nigeriag2p/field/*.java build/gen/org/nigeriag2p/field/R.java\njar');p.write_text(s)
+p=Path('/opt/nsipa-current/lab/field-app/android/AndroidManifest.xml');s=p.read_text().replace('android:versionCode="3" android:versionName="0.3-demo"','android:versionCode="4" android:versionName="0.4-demo"');p.write_text(s)
+p=Path('/opt/nsipa-current/lab/field-app/android/build.sh');s=p.read_text();s=s.replace('mkdir -p build/classes','mkdir -p build/classes build/gen');s=s.replace('-A assets -I "$ANDROID" -F build/unsigned.apk','-A assets -I "$ANDROID" -F build/unsigned.apk -J build/gen');s=s.replace('src/org/nigeriag2p/field/*.java\njar', 'src/org/nigeriag2p/field/*.java build/gen/org/nigeriag2p/field/R.java\njar');p.write_text(s)

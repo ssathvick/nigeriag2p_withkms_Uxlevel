@@ -6,7 +6,7 @@ from pathlib import Path
 import requests
 sys.path.insert(0,'/opt/openg2p-lab/registration')
 import registration_app as r
-out=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/phase1-evidence')
+out=Path('/opt/nsipa-current/lab/phase1-evidence')
 contracts={}
 for name in ['bridge-api','openg2p-g2p-bridge-example-bank-api']:
     resp=requests.get(r.svc(name)+'/openapi.json',timeout=15)

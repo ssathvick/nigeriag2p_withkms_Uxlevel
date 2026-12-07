@@ -1,5 +1,5 @@
 import pathlib,json,secrets,tarfile,subprocess,hashlib,os,shutil
-meta=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/tmp/current-private-backup.json').read_text(encoding='utf-8-sig'));stamp=meta['stamp']
+meta=json.loads(pathlib.Path('/opt/nsipa-current/source-output/tmp/current-private-backup.json').read_text(encoding='utf-8-sig'));stamp=meta['stamp']
 root=pathlib.Path('/opt/openg2p-private-backups')/stamp;dest=pathlib.Path('/mnt/d/NigeriaG2P-Backups')/stamp;keydir=pathlib.Path('/mnt/e/NigeriaG2P-Recovery-Keys')/stamp;key=keydir/'recovery-key.txt';os.umask(0o077)
 v=json.loads((root/'verification.json').read_text());assert v['status']=='passed';assert not json.loads((root/'resume-report.json').read_text())['errors']
 if not key.exists():key.write_text(secrets.token_urlsafe(64)+'\n')

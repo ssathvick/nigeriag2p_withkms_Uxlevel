@@ -1,6 +1,6 @@
 import datetime,json,pathlib,time,requests
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
-fixture=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/workflow-fixtures.json').read_text())[0]
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
+fixture=json.loads(pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/workflow-fixtures.json').read_text())[0]
 program=fixture['program_id'];keys=['auto_approve_disbursement','verifications_for_disbursement']
 prior=call('g2p.program.definition','read',[[program]],{'fields':keys})[0]
 origin='https://'+fixture['host'];s=requests.Session()
@@ -26,5 +26,5 @@ try:
     result={'automatic_payment':'passed','backend_method':'approve_for_disbursement','list_id':listing,'simulated_quantity_ngn':1,'simulator_dispatch':'PROCESSED','policy_restored':True}
 finally:
     call('g2p.program.definition','write',[[program],{k:prior[k] for k in keys}])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/auto-payment-results.json').write_text(json.dumps(result,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/auto-payment-results.json').write_text(json.dumps(result,indent=2))
 print(json.dumps(result))

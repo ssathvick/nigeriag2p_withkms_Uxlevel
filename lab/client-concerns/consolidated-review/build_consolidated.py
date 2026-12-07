@@ -138,7 +138,7 @@ for label,path in [
 ('Legacy and invalid-code review','openg2p-lab/client-concerns/legacy-verification/; invalid-code-review/'),
 ('Phone source, retry and fault evidence','openg2p-lab/client-concerns/physical-device-verification/; fault-events.jsonl; fault-openrosa-replays.json; state.json')]:
  p('<b>'+html.escape(label)+'</b><br/>'+html.escape(path),'SmallNS')
-p('Evidence paths are relative to H:/Nigeria_Mosip/codex. Source XML and detailed device evidence can contain test coordinates; restrict their distribution. This report intentionally excludes credentials and private connection URLs.')
+p('Evidence paths are relative to C:/nsipa-current. Source XML and detailed device evidence can contain test coordinates; restrict their distribution. This report intentionally excludes credentials and private connection URLs.')
 p('Source concern document: Unified_NSIPA_G2P_MVP1_Demo_Changes_v1.pdf, four pages. The numbering in this report groups its bullet points without changing their meaning. PDF instructions to share access, coordinate meetings or declare readiness were reviewed as concerns; they were not treated as permission or verified facts.')
 page('Final service-access verification - 11 November 2026')
 p('This addendum records the final service-login and infrastructure-access checks. It supplements the original client-concern review; it does not repeat every business workflow or change the outstanding client approvals.')

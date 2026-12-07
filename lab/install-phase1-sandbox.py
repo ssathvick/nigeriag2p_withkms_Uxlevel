@@ -8,7 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 import requests
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration')
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration')
 baseline='47cc902b559d680e1f31e04d2e40458cacd72faba83f7f16bd9eb0b96842fc91'
 runtime_hash=hashlib.sha256((root/'registration_app.py').read_bytes()).hexdigest()
 source_hash=hashlib.sha256((src/'registration_app.py').read_bytes()).hexdigest()

@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0,'/mnt/h/Nigeria_Mosip/codex/openg2p-lab')
+sys.path.insert(0,'/opt/nsipa-current/lab')
 from labdb import query
 tables=query('partner_management',"SELECT table_name FROM information_schema.tables WHERE table_schema='public';").splitlines()
 for table in tables:

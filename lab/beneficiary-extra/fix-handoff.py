@@ -1,6 +1,6 @@
 from pathlib import Path
 import shutil,datetime,subprocess
-src=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab');root=Path('/opt/openg2p-lab/registration');backup=Path('/opt/openg2p-lab/beneficiary-extra/backups')/('handoff-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir()
+src=Path('/opt/nsipa-current/lab');root=Path('/opt/openg2p-lab/registration');backup=Path('/opt/openg2p-lab/beneficiary-extra/backups')/('handoff-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'));backup.mkdir()
 path=root/'registration_app.py';shutil.copy2(path,backup/path.name);text=path.read_text()
 if "g.session['login']['beneficiary_profile']" not in text:
  text=text.replace(" g.session['login']['grievances']=request.args.get('grievances')=='1'"," g.session['login']['grievances']=request.args.get('grievances')=='1'\n g.session['login']['beneficiary_profile']=mode=='beneficiary' and request.args.get('profile')=='1'")

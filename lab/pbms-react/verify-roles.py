@@ -1,6 +1,6 @@
 import json,pathlib,secrets,requests
-exec(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/inspect-pbms-react.py').read_text().split('models =')[0])
-fixtures=json.loads(pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/workflow-fixtures.json').read_text())
+exec(pathlib.Path('/opt/nsipa-current/lab/inspect-pbms-react.py').read_text().split('models =')[0])
+fixtures=json.loads(pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/workflow-fixtures.json').read_text())
 def group(module,name):return call('ir.model.data','search_read',[[['module','=',module],['name','=',name]]],{'fields':['res_id']})[0]['res_id']
 base=group('base','group_user');audit=group('g2p_pbms','group_audit_operation')
 allowed=call('res.groups','search',[[['name','=',fixtures[0]['tag']]]])[0]
@@ -24,5 +24,5 @@ try:
         s.post(origin+'/web/session/destroy',json={'jsonrpc':'2.0','method':'call','params':{},'id':1},timeout=30)
 finally:
     for user in created:call('res.users','write',[[user],{'active':False}])
-pathlib.Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/pbms-react/evidence/role-results.json').write_text(json.dumps(results,indent=2))
+pathlib.Path('/opt/nsipa-current/lab/pbms-react/evidence/role-results.json').write_text(json.dumps(results,indent=2))
 print(json.dumps(results,indent=2))

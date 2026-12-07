@@ -1,5 +1,5 @@
 from pathlib import Path
-p=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java')
+p=Path('/opt/nsipa-current/lab/field-app/android/src/org/nigeriag2p/field/MainActivity.java')
 s=p.read_text('utf8')
 s=s.replace('import org.json.*;', 'import android.location.*;import android.content.pm.PackageManager;import android.net.Uri;import android.text.TextWatcher;import android.text.Editable;import org.json.*;')
 s=s.replace('String key="field-demo-key";', 'String key="field-demo-key"; JSONObject catalog; android.location.LocationListener gpsListener;')
@@ -24,5 +24,5 @@ insert='''
 '''
 s=s.replace(' void sync(){',insert+'\n void sync(){')
 p.write_text(s,encoding='utf8')
-manifest=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/AndroidManifest.xml');m=manifest.read_text();m=m.replace('<uses-permission android:name="android.permission.INTERNET"/>','<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>');manifest.write_text(m)
-build=Path('/mnt/h/Nigeria_Mosip/codex/openg2p-lab/field-app/android/build.sh');b=build.read_text().replace('-S res -I "$ANDROID"','-S res -A assets -I "$ANDROID"');build.write_text(b)
+manifest=Path('/opt/nsipa-current/lab/field-app/android/AndroidManifest.xml');m=manifest.read_text();m=m.replace('<uses-permission android:name="android.permission.INTERNET"/>','<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>');manifest.write_text(m)
+build=Path('/opt/nsipa-current/lab/field-app/android/build.sh');b=build.read_text().replace('-S res -I "$ANDROID"','-S res -A assets -I "$ANDROID"');build.write_text(b)

@@ -42,7 +42,7 @@ From PowerShell, use WSL with the lab's existing virtual environment:
 wsl -d Ubuntu-22.04 -u root -- systemctl status iqs-analytics.timer --no-pager
 wsl -d Ubuntu-22.04 -u root -- systemctl start iqs-analytics.service
 wsl -d Ubuntu-22.04 -u root -- journalctl -u iqs-analytics.service --since today --no-pager
-wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /mnt/h/Nigeria_Mosip/codex/openg2p-lab/verify-analytics-live.py
+wsl -d Ubuntu-22.04 -u root -- /opt/openg2p-lab/registration-venv/bin/python /opt/nsipa-current/lab/verify-analytics-live.py
 ```
 
 Credentials are stored only in `/opt/openg2p-lab/registration/analytics-connections.json`, mode 0600. Do not print or export that file. Database identity provisioning uses administrative credentials only at installation; collection and Superset use their dedicated identities. Source service ClusterIPs are stored in this file and must be reprovisioned if services are recreated with new IPs. Re-run `setup-analytics-database.py` within WSL after such a change, then re-run `install-superset-analytics.py`.
